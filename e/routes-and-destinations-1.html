@@ -88,7 +88,7 @@ aside{width:350px;display:flex;flex-direction:column;border-left:1px solid var(-
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
-</head>
+<style>.list .go{font-size:13px;color:var(--bur);font-weight:600}</style></head>
 <body>
 <div class="wrap">
  <header>
@@ -214,8 +214,8 @@ function select(c,fly=true){
  const a=A[c],hub=HUBS.includes(c),tw=list.reduce((s,x)=>s+x.w,0);
  panel.innerHTML=`<div class="sel"><div class="selhead"><div><div class="code">${c} · ${esc(CC[a[1]]||a[1])}</div><h2>${esc(a[0])}${hub?'<span class="badge">Hub</span>':''}</h2></div><button class="x" id="cl" title="Show all routes">×</button></div>
  <div class="meta">${list.length} nonstop destination${list.length!==1?'s':''} · ${tw.toLocaleString('en-GB')} flights a week${filt!=='all'?` · ${filt==='dom'?'Russia only':'international only'}`:''}</div></div>
- <a class="book" href="${BOOK_URL}" target="_top">Book flights from ${esc(city(c))}</a>
- <ul class="list">${list.map(x=>`<li data-c="${x.d}"><div class="dest">${esc(name(x.d))}<small>${x.d}</small></div><div class="price"><small>from</small>$${x.p}</div><div class="sub">${dur(x.b)} · ${km(c,x.d).toLocaleString('en-GB')} km · ${x.w} flights a week</div><div></div></li>`).join('')||'<li style="cursor:default"><div class="sub">No routes for this filter.</div></li>'}</ul>`;
+ <a class="book" href="${BOOK_URL}?from=${c}" target="_top">Book flights from ${esc(city(c))}</a>
+ <ul class="list">${list.map(x=>`<li data-c="${x.d}"><div class="dest">${esc(name(x.d))}<small>${x.d}</small></div><div class="price"><small>from</small>$${x.p}</div><div class="sub">${dur(x.b)} · ${km(c,x.d).toLocaleString('en-GB')} km · ${x.w} flights a week</div><div><a class="go" href="${BOOK_URL}?from=${c}&to=${x.d}" target="_top" onclick="event.stopPropagation()" aria-label="Book ${esc(city(c))} to ${esc(city(x.d))}">Book this flight</a></div></li>`).join('')||'<li style="cursor:default"><div class="sub">No routes for this filter.</div></li>'}</ul>`;
  panel.scrollTop=0;
  cl.onclick=resetAll;
  panel.querySelectorAll('li[data-c]').forEach(li=>{

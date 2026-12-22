@@ -625,7 +625,7 @@ function vManage(){
 function setTab(t){$('#view').classList.add('anim');setTimeout(()=>$('#view').classList.remove('anim'),450);document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('on',b.dataset.t===t));if(t==='book')go(0);else vManage()}
 document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>setTab(b.dataset.t));
 // deep link: ?from=SVO&to=AER (used by destination tiles when opened directly)
-try{const q=new URLSearchParams(location.search);const f=q.get('from'),t=q.get('to');if(f&&A[f.toUpperCase()])S.from=f.toUpperCase();if(t&&A[t.toUpperCase()])S.to=t.toUpperCase();if(/^\d{4}-\d\d-\d\d$/.test(q.get('d')||''))S.dep=q.get('d');if(/^\d{4}-\d\d-\d\d$/.test(q.get('r')||''))S.ret=q.get('r')}catch(e){}
+try{const q=new URLSearchParams(location.search);const f=q.get('from'),t=q.get('to');if(f&&A[f.toUpperCase()])S.from=f.toUpperCase();if(t&&A[t.toUpperCase()])S.to=t.toUpperCase();if(f&&!t)S.to='';if(/^\d{4}-\d\d-\d\d$/.test(q.get('d')||''))S.dep=q.get('d');if(/^\d{4}-\d\d-\d\d$/.test(q.get('r')||''))S.ret=q.get('r')}catch(e){}
 go(0);
 </script>
 <style id="theme">html,body{background:#fff!important}body,body *:not(.leaflet-container *){font-family:Lora,Georgia,serif!important}.combo,.combo *{font-family:Lora,Georgia,serif}
