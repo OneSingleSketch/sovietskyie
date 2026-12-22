@@ -7,6 +7,10 @@ a{color:var(--red)}h1,h2,h3{line-height:1.15;margin:0 0 12px;font-weight:400}h1{
 .logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--red);font-size:22px;font-weight:700;line-height:1}.logo span{color:var(--ink)}.logo small{display:block;font-size:11px;font-weight:400;color:var(--mute);margin-top:3px}
 #nav{display:flex;gap:6px;align-items:center}#nav a{color:var(--ink);text-decoration:none;padding:8px 14px;border-radius:6px;font-weight:500}#nav a:hover{background:var(--tint)}#nav a[aria-current]{color:var(--red);box-shadow:inset 0 -2px var(--red);border-radius:0}
 #nav a.signin{background:var(--red);color:#fff;margin-left:12px;box-shadow:none;border-radius:6px}
+#nav .drop{position:relative}#nav .drop ul{position:absolute;left:0;top:100%;min-width:190px;margin:0;padding:6px 0;list-style:none;background:#fff;border:1px solid var(--line);border-top:3px solid var(--red);border-radius:0 0 6px 6px;box-shadow:0 14px 32px rgba(42,26,26,.18);visibility:hidden;opacity:0;transition:opacity .15s,visibility .15s}
+#nav .drop:hover ul,#nav .drop:focus-within ul{visibility:visible;opacity:1}#nav .drop.shut ul{visibility:hidden;opacity:0}#nav .drop li a{display:block;border-radius:0;white-space:nowrap;font-weight:400}
+.caret{display:inline-block;margin-left:7px;border:4px solid transparent;border-top-color:currentColor;border-bottom:0;vertical-align:middle}
+@media(max-width:760px){#nav .drop ul{position:static;visibility:visible;opacity:1;border:0;box-shadow:none;padding:0 0 0 18px}#nav .drop.shut ul{visibility:visible;opacity:1}.caret{display:none}}
 #menu{display:none;background:none;border:0;font-size:24px;color:var(--ink);cursor:pointer}
 @media(max-width:760px){#menu{display:block}#nav{display:none;position:absolute;left:0;right:0;top:68px;background:#fff;flex-direction:column;align-items:stretch;padding:10px 16px 16px;border-bottom:3px solid var(--red)}body.open #nav{display:flex}#nav a.signin{margin:8px 0 0;text-align:center}}
 .band{background:var(--deep);color:#fff;padding:36px 0;position:relative}

@@ -1,6 +1,7 @@
 var b=document.getElementById('menu');b.onclick=function(){b.setAttribute('aria-expanded',document.body.classList.toggle('open'))};
 addEventListener('keydown',function(e){if(e.key==='Escape'){document.body.classList.remove('open');b.setAttribute('aria-expanded',false)}});
 try{var ss=JSON.parse(localStorage.getItem('sb-abawrmkmrtztulzgamab-auth-token'));if(ss&&ss.access_token)document.querySelector('.signin').textContent='My account'}catch(e){}
+var dr=document.querySelector('.drop');if(dr){addEventListener('keydown',function(e){if(e.key==='Escape')dr.classList.add('shut')});dr.addEventListener('mouseleave',function(){dr.classList.remove('shut')});dr.addEventListener('focusout',function(e){if(!dr.contains(e.relatedTarget))dr.classList.remove('shut')})}
 var sd=document.getElementById('sd'),sr=document.getElementById('sr');
 if(sd){var day=function(n){return new Date(Date.now()+n*864e5).toISOString().slice(0,10)};sd.min=sr.min=day(0);sd.value=day(7);sr.value=day(14);sd.onchange=function(){sr.min=sd.value;if(sr.value&&sr.value<sd.value)sr.value=sd.value}}
 document.querySelectorAll('iframe[data-auto]').forEach(function(f){f.setAttribute('scrolling','no');
