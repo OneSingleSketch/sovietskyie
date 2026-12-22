@@ -2,11 +2,11 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
 <title>Fleet · Советские</title>
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&family=PT+Sans+Narrow:wght@400;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap');
 :root{--bg:#FFFFFF;--paper:#F4F5F7;--ink:#161B2B;--muted:#565E70;--red:#8E0F1C;--red2:#B0121F;--rule:#D5D9E0;--gold:#9C7A3C}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.65 Golos Text,Georgia,'Times New Roman',serif}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.65 Lora,Georgia,'Times New Roman',serif}
 a{color:var(--red);text-underline-offset:3px;text-decoration-thickness:1px}
 a:hover{color:var(--red2);text-decoration-thickness:2px}
 :focus-visible{outline:2px solid var(--red);outline-offset:3px;border-radius:2px}
@@ -21,7 +21,7 @@ h3{font-size:20px}
 .lede{font-size:clamp(18px,2vw,21px);color:var(--muted);font-style:italic;max-width:640px}
 .rule{border:0;border-top:1px solid var(--rule);margin:40px 0}
 .masthead{padding:44px 0 26px;border-bottom:1px solid var(--rule);margin-bottom:34px}
-.btn{display:inline-block;font:600 14px/1 Golos Text,Georgia,serif;letter-spacing:.06em;padding:13px 20px;border:1px solid var(--red);color:var(--red);background:transparent;text-decoration:none;cursor:pointer;border-radius:1px}
+.btn{display:inline-block;font:600 14px/1 Lora,Georgia,serif;letter-spacing:.06em;padding:13px 20px;border:1px solid var(--red);color:var(--red);background:transparent;text-decoration:none;cursor:pointer;border-radius:1px}
 .btn:hover{background:var(--red);color:var(--bg)}
 .btn.solid{background:var(--red);color:var(--bg)}
 .btn.solid:hover{background:var(--red2)}
@@ -47,7 +47,7 @@ figcaption .credit{font-style:normal;font-size:12px;display:block;margin-top:2px
 @media (max-width:600px){body{font-size:16px}.wrap,.narrow{padding:0 18px}.masthead{padding:30px 0 20px}}
 
 .typenav{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 30px;padding:0;list-style:none}
-.typenav button{font:500 15px Golos Text,Georgia,serif;background:transparent;border:1px solid var(--rule);color:var(--ink);padding:9px 14px;cursor:pointer;border-radius:1px}
+.typenav button{font:500 15px Lora,Georgia,serif;background:transparent;border:1px solid var(--rule);color:var(--ink);padding:9px 14px;cursor:pointer;border-radius:1px}
 .typenav button[aria-selected=true]{background:var(--red);border-color:var(--red);color:var(--bg)}
 .typenav button:hover{border-color:var(--red)}
 .typenav .n{font-size:12px;opacity:.75;margin-left:6px}
@@ -58,7 +58,7 @@ figcaption .credit{font-style:normal;font-size:12px;display:block;margin-top:2px
 .specs span{color:var(--muted)}
 .cfgbar{display:flex;flex-wrap:wrap;gap:8px;margin:34px 0 8px;align-items:center}
 .cfgbar label{font-size:13px;letter-spacing:0;text-transform:none;color:var(--muted);margin-right:6px}
-.cfg{font:500 14px Golos Text,Georgia,serif;border:1px solid var(--rule);background:var(--paper);padding:8px 12px;cursor:pointer;color:var(--ink)}
+.cfg{font:500 14px Lora,Georgia,serif;border:1px solid var(--rule);background:var(--paper);padding:8px 12px;cursor:pointer;color:var(--ink)}
 .cfg[aria-pressed=true]{border-color:var(--red);box-shadow:inset 0 -3px 0 var(--red)}
 .cfg small{display:block;font-size:12px;color:var(--muted)}
 .mapwrap{display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:30px;margin-top:18px;align-items:start}
@@ -198,8 +198,8 @@ var nav=$('#typenav');FLEET.forEach(function(T,i){var li=el('li');var b=el('butt
 var start=0;if(typeof FORCE!=='undefined'){FLEET.forEach(function(T,i){if(T.code===FORCE)start=i})}else try{var h=(location.hash||'').slice(1);FLEET.forEach(function(T,i){if(T.code===h)start=i})}catch(e){}
 renderType(start);
 </script>
-<style id="theme">html,body{background:#fff!important}body,button,input,select,textarea,table{font-family:'Golos Text',system-ui,sans-serif!important}
-*{font-style:normal!important}h1,h2,h3{font-weight:600!important;letter-spacing:-.01em}
+<style id="theme">html,body{background:#fff!important}body,button,input,select,textarea,table{font-family:Lora,Georgia,serif!important}
+h1,h2,h3{font-weight:500!important}
 .crumbs,nav[aria-label=Breadcrumb],.eyebrow,.eye,.brand{display:none!important}[data-reveal],.reveal{opacity:1!important;transform:none!important}
-.masthead{border-bottom:0!important;padding-top:28px!important;margin-bottom:18px!important}.fn,td{font-variant-numeric:tabular-nums}.fn{font-family:'PT Sans Narrow',sans-serif!important;font-size:17px}
+.masthead{border-bottom:0!important;padding-top:28px!important;margin-bottom:18px!important}.fn,td{font-variant-numeric:tabular-nums}
 button,.btn,.tab{border-radius:6px!important}input,select{border-radius:6px!important}</style></body></html>

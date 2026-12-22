@@ -2,11 +2,11 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>My Account · Советские</title>
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&family=PT+Sans+Narrow:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
 <style>
 :root{--bur:#8E0F1C;--bur2:#B0121F;--bur3:#C4202D;--cream:#FFFFFF;--cream2:#E8EAEF;--paper:#F4F5F7;--ink:#161B2B;--mute:#565E70;--line:rgba(91,14,22,.14);--gold:#B08A4A;--ok:#2F6B3F}
 *{box-sizing:border-box;margin:0;padding:0}
-html,body{background:var(--cream);font-family:'Golos Text',Georgia,serif;color:var(--ink);font-size:15px;line-height:1.55}
+html,body{background:var(--cream);font-family:'Lora',Georgia,serif;color:var(--ink);font-size:15px;line-height:1.55}
 button,input{font:inherit;color:inherit}
 a{color:var(--bur)}
 .wrap{max-width:1080px;margin:0 auto;padding:34px 22px 44px}
@@ -142,8 +142,8 @@ async function load(){
 sb.auth.onAuthStateChange((ev)=>{if(ev==='SIGNED_OUT')authView()});
 load().catch(()=>authView('We could not reach the account service. Please refresh the page.'));
 </script>
-<style id="theme">html,body{background:#fff!important}body,button,input,select,textarea,table{font-family:'Golos Text',system-ui,sans-serif!important}
-*{font-style:normal!important}h1,h2,h3{font-weight:600!important;letter-spacing:-.01em}
+<style id="theme">html,body{background:#fff!important}body,button,input,select,textarea,table{font-family:Lora,Georgia,serif!important}
+h1,h2,h3{font-weight:500!important}
 .crumbs,nav[aria-label=Breadcrumb],.eyebrow,.eye,.brand{display:none!important}[data-reveal],.reveal{opacity:1!important;transform:none!important}
-.masthead{border-bottom:0!important;padding-top:28px!important;margin-bottom:18px!important}.fn,td{font-variant-numeric:tabular-nums}.fn{font-family:'PT Sans Narrow',sans-serif!important;font-size:17px}
+.masthead{border-bottom:0!important;padding-top:28px!important;margin-bottom:18px!important}.fn,td{font-variant-numeric:tabular-nums}
 button,.btn,.tab{border-radius:6px!important}input,select{border-radius:6px!important}</style></body></html>
