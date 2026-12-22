@@ -49,3 +49,8 @@ footer.site h2{font-size:15px;color:#fff;margin:0 0 12px;letter-spacing:0}footer
 @media(max-width:860px){.fwrap{grid-template-columns:1fr 1fr}.fbrand{grid-column:1/-1}}
 a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--brass);outline-offset:2px}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.artband{position:relative;background:var(--deep)}.artband img{display:block;width:100%;height:clamp(240px,40vw,520px);object-fit:cover}.artband .wrapc{position:absolute;left:0;right:0;top:22px;color:#fff;text-shadow:0 2px 14px rgba(0,0,0,.5)}
+.lead{font-size:19px;max-width:720px}section.cab{padding:34px 0}section.cab:nth-of-type(even){background:var(--tint)}section.cab .wrapc{display:grid;grid-template-columns:1.15fr 1fr;gap:40px;align-items:center}section.cab:nth-of-type(even) img{order:2}
+section.cab img{width:100%;border-radius:10px;display:block}section.cab h3{color:var(--red);margin-bottom:8px}
+@media(max-width:600px){.artband img{height:auto;object-fit:contain}.artband .wrapc{position:static;padding:14px 24px;text-shadow:none}}
+@media(max-width:760px){section.cab .wrapc{grid-template-columns:1fr;gap:18px}section.cab:nth-of-type(even) img{order:0}}
