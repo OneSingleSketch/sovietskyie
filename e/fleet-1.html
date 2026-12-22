@@ -112,7 +112,7 @@ figcaption .credit{font-style:normal;font-size:12px;display:block;margin-top:2px
 <ul class="typenav" id="typenav" role="tablist" aria-label="Aircraft types"></ul>
 <section id="typepanel" role="tabpanel" aria-live="polite">
 <div class="thead"><figure><div class="photo"><img id="timg" src="" alt="" decoding="async"></div><figcaption id="tcred"></figcaption></figure>
-<div><p class="eyebrow" id="tcount"></p><h2 id="tname"></h2><p id="ttext"></p><ul class="specs" id="tspecs"></ul></div></div>
+<div><p class="eyebrow" id="tcount"></p><h2 id="tname"></h2><p><a id="tpage" target="_top" style="color:var(--bur,#5B0E16)"></a></p><p id="ttext"></p><ul class="specs" id="tspecs"></ul></div></div>
 <div class="cfgbar" id="cfgs" role="group" aria-label="Cabin versions"></div>
 <ul class="cabsum" id="cabsum"></ul>
 <div class="mapwrap"><div class="scroller"><div class="plane" id="plane"><div class="deck" id="deck"></div></div></div>
@@ -123,7 +123,7 @@ figcaption .credit{font-style:normal;font-size:12px;display:block;margin-top:2px
 </section>
 <p class="small" style="margin-top:34px">Seat maps show the standard layout for each version. Exits and galleys are drawn approximately. Your seat may change if the aircraft is swapped on the day.</p>
 </div></main>
-<footer class="sitefoot"><div class="wrap"><nav aria-label="All pages"><a href="../" target="_top">Home</a><a href="../book/flights/" target="_top">Flights</a><a href="../book/route-map/" target="_top">Route Map</a><a href="../information/fleet/" target="_top" aria-current="page">Fleet</a><a href="../book/hotels/" target="_top">Hotels</a><a href="../" target="_top">Newsroom</a><a href="../red-star-loyalty-programme/" target="_top">Red Star Loyalty</a><a href="../red-star-loyalty-programme/silver/" target="_top">Silver Star</a><a href="../red-star-loyalty-programme/gold/" target="_top">Gold Star</a><a href="../red-star-loyalty-programme/red-star-premier/" target="_top">Red Star Premier</a><a href="../red-star-loyalty-programme/my-account/" target="_top">My Account</a><a href="../company/about/" target="_top">About</a><a href="../company/careers/" target="_top">Careers</a><a href="../company/worldport/" target="_top">WorldPort</a><a href="../company/echo-united-alliances/" target="_top">Echo United Alliances</a><a href="../red-star-loyalty-programme/my-account/timetable/" target="_top">Timetable (members)</a><a href="../red-star-loyalty-programme/my-account/investments/" target="_top">Investors (members)</a><a href="../company/sitemap/" target="_top">Sitemap</a></nav><p>&copy; 2026 Советские (Sovietskyie) &middot; 10 Ulitsa Arbat, Moscow. A fictional airline of Echo United Alliances.</p></div></footer>
+
 <script>
 (function(){var els=document.querySelectorAll('[data-reveal]');
 if(!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion: reduce)').matches){els.forEach(function(e){e.classList.add('in')});return}
@@ -148,7 +148,7 @@ function seatsFor(n,l){var b=blocks(l),ab=l.replace(/-/g,'').length,rows=[],full
 function el(t,c,h){var e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e}
 function renderType(i){cur=i;curCfg=0;var T=FLEET[i];
  document.querySelectorAll('.typenav button').forEach(function(b,j){b.setAttribute('aria-selected',j===i);b.tabIndex=j===i?0:-1});
- $('#tname').textContent=T.name;$('#tcount').textContent=T.total+' aircraft in service';
+ $('#tname').textContent=T.name;$('#tpage').href=({"SSJ": "../information/fleet/sukhoi/", "A320": "../information/fleet/airbus-a320-200/", "A20N": "../information/fleet/airbus-a320neo/", "A321": "../information/fleet/airbus-a321-100/", "A21N": "../information/fleet/airbus-a321neo/", "A21L": "../information/fleet/a321lr/", "B773": "../information/fleet/boeing-777-300/", "A359": "../information/fleet/a350-900/", "A35K": "../information/fleet/airbus-a350-1000/"})[T.code];$('#tpage').textContent='Open the '+T.short+' page →';$('#tcount').textContent=T.total+' aircraft in service';
  $('#ttext').textContent=T.text;$('#timg').src=T.photo;$('#timg').alt=T.name+' in flight or on the ground';
  $('#tcred').innerHTML='Photo: <a href="'+T.photoPage+'" target="_blank" rel="noopener">'+T.credit+'</a>, via Wikimedia Commons';
  $('#tspecs').innerHTML=T.specs.map(function(s){return '<li><span>'+s[0]+'</span><b>'+s[1]+'</b></li>'}).join('');
