@@ -5,30 +5,30 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sovietskyie Airlines — Legal</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&family=PT+Sans+Narrow:wght@400;700&display=swap" rel="stylesheet">
 <style>
-:root{--cream:#F4EBDD;--paper:#FBF6EC;--bur:#5B0E16;--bur2:#7A1822;--ink:#2B1A1A;--mute:#7A6A62;--gold:#B98A3E;--line:#E2D3BD}
+:root{--cream:#FFFFFF;--paper:#F4F5F7;--bur:#8E0F1C;--bur2:#7A1822;--ink:#2B1A1A;--mute:#565E70;--gold:#B98A3E;--line:#DDE1E7}
 *{box-sizing:border-box;margin:0;padding:0}
-html,body{background:var(--cream);color:var(--ink);font-family:'Lora',Georgia,serif;font-size:15.5px;line-height:1.7}
+html,body{background:var(--cream);color:var(--ink);font-family:'Golos Text',Georgia,serif;font-size:15.5px;line-height:1.7}
 img{display:block;width:100%;height:100%;object-fit:cover}
 .wrap{max-width:960px;margin:0 auto;padding:0 28px}
 .hero{position:relative;height:250px;background:var(--bur);overflow:hidden}
 .hero img{position:absolute;inset:0;opacity:.45}
 .hero:after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(60,8,14,.3),rgba(60,8,14,.9))}
 .hero .in{position:absolute;z-index:2;left:0;right:0;bottom:30px;color:#fff}
-.eyebrow{font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:#E8C98A;font-weight:500}
+.eyebrow{font-size:11px;letter-spacing:0;text-transform:none;color:#E8C98A;font-weight:500}
 .hero h1{font-weight:500;font-size:40px;line-height:1.1;margin-top:8px}
-.hero p{color:#F4EBDD;font-size:15px;margin-top:8px;max-width:600px;font-style:italic}
+.hero p{color:#FFFFFF;font-size:15px;margin-top:8px;max-width:600px;font-style:italic}
 .tabs{position:sticky;top:0;z-index:5;background:var(--paper);border-bottom:1px solid var(--line)}
 .tabs .wrap{display:flex;gap:4px;overflow-x:auto}
-.tabs button{appearance:none;background:none;border:0;border-bottom:2px solid transparent;font:inherit;font-size:12.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute);padding:17px 16px;cursor:pointer;white-space:nowrap;transition:color .2s,border-color .2s}
+.tabs button{appearance:none;background:none;border:0;border-bottom:2px solid transparent;font:inherit;font-size:12.5px;letter-spacing:0;text-transform:none;color:var(--mute);padding:17px 16px;cursor:pointer;white-space:nowrap;transition:color .2s,border-color .2s}
 .tabs button:hover{color:var(--bur)}
 .tabs button[aria-selected=true]{color:var(--bur);border-bottom-color:var(--bur);font-weight:600}
 .tabs button:focus-visible{outline:2px solid var(--gold);outline-offset:-4px}
 main{padding:44px 0 20px}
 .layout{display:grid;grid-template-columns:210px 1fr;gap:46px;align-items:start}
 .toc{position:sticky;top:70px;font-size:13px}
-.toc b{display:block;font-size:10.5px;letter-spacing:.24em;text-transform:uppercase;color:var(--gold);font-weight:500;margin-bottom:10px}
+.toc b{display:block;font-size:10.5px;letter-spacing:0;text-transform:none;color:var(--gold);font-weight:500;margin-bottom:10px}
 .toc a{display:block;color:var(--mute);text-decoration:none;padding:5px 0 5px 12px;border-left:2px solid var(--line);line-height:1.4}
 .toc a:hover{color:var(--bur);border-left-color:var(--bur)}
 .doc{display:none}
@@ -36,7 +36,7 @@ main{padding:44px 0 20px}
 @keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 .doc>h2{font-weight:500;font-size:30px;color:var(--bur);line-height:1.2}
 .meta{font-size:12.5px;color:var(--mute);margin:6px 0 26px;padding-bottom:18px;border-bottom:1px solid var(--line)}
-.doc h3{font-weight:600;font-size:12.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--bur);margin:34px 0 12px;scroll-margin-top:80px}
+.doc h3{font-weight:600;font-size:12.5px;letter-spacing:0;text-transform:none;color:var(--bur);margin:34px 0 12px;scroll-margin-top:80px}
 .doc p,.doc li{color:#40302c}
 .cl{display:grid;grid-template-columns:44px 1fr;margin-bottom:10px}
 .cl>span{color:var(--gold);font-weight:600;font-size:13.5px;padding-top:1px}
@@ -270,5 +270,9 @@ a.inl{color:var(--bur)}
   show(['carriage','rights','loyalty','privacy'].indexOf(start)>-1?start:'carriage',false);
 })();
 </script>
-</body>
+<style id="theme">html,body{background:#fff!important}body,button,input,select,textarea,table{font-family:'Golos Text',system-ui,sans-serif!important}
+*{font-style:normal!important}h1,h2,h3{font-weight:600!important;letter-spacing:-.01em}
+.crumbs,nav[aria-label=Breadcrumb],.eyebrow,.eye,.brand{display:none!important}[data-reveal],.reveal{opacity:1!important;transform:none!important}
+.masthead{border-bottom:0!important;padding-top:28px!important;margin-bottom:18px!important}.fn,td{font-variant-numeric:tabular-nums}.fn{font-family:'PT Sans Narrow',sans-serif!important;font-size:17px}
+button,.btn,.tab{border-radius:6px!important}input,select{border-radius:6px!important}</style><style>header.hero{display:none!important}</style></body>
 </html>

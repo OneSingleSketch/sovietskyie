@@ -1,21 +1,21 @@
 <!DOCTYPE html><meta name="robots" content="noindex, nofollow">
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Gold Star · Red Star Loyalty</title>
-<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&family=PT+Sans+Narrow:wght@400;700&display=swap" rel="stylesheet">
 <style>
-:root{--bur:#5B0E16;--bur2:#7A1A24;--bur3:#9B2C36;--cream:#F4EBDD;--cream2:#EADCC6;--paper:#FBF6EE;--ink:#2A1A1A;--mute:#7C6A62;--line:rgba(91,14,22,.14);--gold:#B08A4A;--ok:#2F6B3F}
+:root{--bur:#8E0F1C;--bur2:#B0121F;--bur3:#C4202D;--cream:#FFFFFF;--cream2:#E8EAEF;--paper:#F4F5F7;--ink:#161B2B;--mute:#565E70;--line:rgba(91,14,22,.14);--gold:#B08A4A;--ok:#2F6B3F}
 *{box-sizing:border-box;margin:0;padding:0}
-html,body{background:var(--cream);font-family:'Lora',Georgia,serif;color:var(--ink);font-size:15px;line-height:1.55}
+html,body{background:var(--cream);font-family:'Golos Text',Georgia,serif;color:var(--ink);font-size:15px;line-height:1.55}
 button,input{font:inherit;color:inherit}
 a{color:var(--bur)}
 .wrap{max-width:1080px;margin:0 auto;padding:34px 22px 44px}
-.brand{font-size:15px;font-weight:600;letter-spacing:.06em;color:var(--bur2)}.brand small{font-size:10.5px;font-weight:400;letter-spacing:.22em;text-transform:uppercase;color:var(--mute);margin-left:6px}
-.eye{font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--bur2)}
+.brand{font-size:15px;font-weight:600;letter-spacing:.06em;color:var(--bur2)}.brand small{font-size:10.5px;font-weight:400;letter-spacing:0;text-transform:none;color:var(--mute);margin-left:6px}
+.eye{font-size:11px;letter-spacing:0;text-transform:none;color:var(--bur2)}
 h1{font-weight:500;color:var(--bur);font-size:42px;line-height:1.12;letter-spacing:-.01em}
 h2{font-weight:500;color:var(--bur);font-size:28px;line-height:1.2}
 h3{font-weight:500;color:var(--bur);font-size:19px}
 .lead{color:var(--mute);font-size:16.5px;max-width:560px}
-.btn{display:inline-block;background:var(--bur);color:var(--cream);border:0;padding:13px 22px;font-size:12px;letter-spacing:.18em;text-transform:uppercase;cursor:pointer;text-decoration:none;transition:background .2s,transform .1s}
+.btn{display:inline-block;background:var(--bur);color:var(--cream);border:0;padding:13px 22px;font-size:12px;letter-spacing:0;text-transform:none;cursor:pointer;text-decoration:none;transition:background .2s,transform .1s}
 .btn:hover{background:var(--bur2)}.btn:active{transform:scale(.98)}
 .btn.ghost{background:transparent;color:var(--bur);border:1px solid var(--bur)}.btn.ghost:hover{background:var(--bur);color:var(--cream)}
 .sec{padding:46px 0;border-top:1px solid var(--line)}
@@ -27,7 +27,7 @@ h3{font-weight:500;color:var(--bur);font-size:19px}
 
 .hero{display:grid;grid-template-columns:1fr 1fr;gap:44px;align-items:center;padding:6px 0 44px}
 .hero h1{margin:10px 0 12px}
-.req{display:inline-block;margin-top:16px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;border:1px solid var(--cream2);background:var(--paper);padding:7px 12px;color:var(--bur)}
+.req{display:inline-block;margin-top:16px;font-size:12px;letter-spacing:0;text-transform:none;border:1px solid var(--cream2);background:var(--paper);padding:7px 12px;color:var(--bur)}
 .cardwrap{perspective:1200px}
 .cardwrap img{transform:rotateY(-14deg) rotateX(6deg);transition:transform .8s cubic-bezier(.2,.7,.2,1)}
 .cardwrap:hover img{transform:rotateY(0) rotateX(0)}
@@ -41,12 +41,12 @@ h3{font-weight:500;color:var(--bur);font-size:19px}
 .path div{flex:1;padding:16px;border-right:1px solid var(--cream2)}
 .path div:last-child{border-right:0}
 .path div.on{background:var(--bur);color:var(--cream)}
-.path small{display:block;font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;opacity:.75}
+.path small{display:block;font-size:10.5px;letter-spacing:0;text-transform:none;opacity:.75}
 .path b{font-weight:500;font-size:17px}
 .cta{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px}
 .small{font-size:12.5px;color:var(--mute);margin-top:14px}
 .nav{display:flex;justify-content:space-between;gap:10px;margin-top:30px;flex-wrap:wrap}
-.nav a{font-size:12px;letter-spacing:.16em;text-transform:uppercase;text-decoration:none;border-bottom:1px solid currentColor}
+.nav a{font-size:12px;letter-spacing:0;text-transform:none;text-decoration:none;border-bottom:1px solid currentColor}
 </style></head><body>
 <div class="wrap">
  <section class="hero">
@@ -75,4 +75,8 @@ h3{font-weight:500;color:var(--bur);font-size:19px}
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});
 document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
 </script>
-</body></html>
+<style id="theme">html,body{background:#fff!important}body,button,input,select,textarea,table{font-family:'Golos Text',system-ui,sans-serif!important}
+*{font-style:normal!important}h1,h2,h3{font-weight:600!important;letter-spacing:-.01em}
+.crumbs,nav[aria-label=Breadcrumb],.eyebrow,.eye,.brand{display:none!important}[data-reveal],.reveal{opacity:1!important;transform:none!important}
+.masthead{border-bottom:0!important;padding-top:28px!important;margin-bottom:18px!important}.fn,td{font-variant-numeric:tabular-nums}.fn{font-family:'PT Sans Narrow',sans-serif!important;font-size:17px}
+button,.btn,.tab{border-radius:6px!important}input,select{border-radius:6px!important}</style></body></html>

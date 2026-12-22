@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Советские · Book flights</title>
-<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&family=PT+Sans+Narrow:wght@400;700&display=swap" rel="stylesheet">
 <style>
-:root{--bur:#5B0E16;--bur2:#7A1A24;--bur3:#9B2C36;--cream:#F4EBDD;--cream2:#EADCC6;--paper:#FBF6EE;--ink:#2A1A1A;--mute:#7C6A62;--line:rgba(91,14,22,.14);--gold:#B08A4A;--ok:#2F6B3F}
+:root{--bur:#8E0F1C;--bur2:#B0121F;--bur3:#C4202D;--cream:#FFFFFF;--cream2:#E8EAEF;--paper:#F4F5F7;--ink:#161B2B;--mute:#565E70;--line:rgba(91,14,22,.14);--gold:#B08A4A;--ok:#2F6B3F}
 *{box-sizing:border-box;margin:0;padding:0}
-html,body{background:var(--cream);font-family:'Lora',Georgia,serif;color:var(--ink);font-size:15px}
+html,body{background:var(--cream);font-family:'Golos Text',Georgia,serif;color:var(--ink);font-size:15px}
 button,input,select{font:inherit;color:inherit}
 a{color:var(--bur)}
 .app{max-width:1060px;margin:0 auto;padding:0 18px 40px}
@@ -16,7 +16,7 @@ a{color:var(--bur)}
 .top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px 0 14px;border-bottom:1px solid var(--line)}
 .brand{display:flex;align-items:baseline;gap:8px;color:var(--bur)}
 .brand b{font-size:21px;font-weight:600;letter-spacing:.04em}
-.brand small{font-size:10.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--mute)}
+.brand small{font-size:10.5px;letter-spacing:0;text-transform:none;color:var(--mute)}
 .tabs{display:flex;gap:4px}
 .acct{background:none;border:1px solid var(--cream2);padding:7px 12px;cursor:pointer;font-size:12.5px;color:var(--bur);margin-left:8px;white-space:nowrap}
 .acct:hover{border-color:var(--bur)}
@@ -28,7 +28,7 @@ a{color:var(--bur)}
 .tab.on{border-color:var(--cream2);color:var(--bur);background:var(--paper)}
 /* progress */
 .steps{display:flex;gap:0;margin:18px 0 22px;counter-reset:s}
-.st{flex:1;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute);padding-top:10px;border-top:3px solid var(--cream2);transition:all .3s}
+.st{flex:1;font-size:11px;letter-spacing:0;text-transform:none;color:var(--mute);padding-top:10px;border-top:3px solid var(--cream2);transition:all .3s}
 .st.done{border-color:var(--bur3);color:var(--bur3)}
 .st.on{border-color:var(--bur);color:var(--bur);font-weight:600}
 @media(max-width:700px){.st span{display:none}.st{font-size:10px}}
@@ -37,7 +37,7 @@ h2{font-weight:500;color:var(--bur);font-size:26px;margin-bottom:4px}
 .card{background:var(--paper);border:1px solid var(--cream2);padding:18px;margin-bottom:14px}
 #view.anim .view{animation:in .4s ease}
 @keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
-label.f{display:block;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--mute);margin-bottom:5px}
+label.f{display:block;font-size:11px;letter-spacing:0;text-transform:none;color:var(--mute);margin-bottom:5px}
 input[type=text],input[type=date],input[type=email],input[type=tel],select{width:100%;padding:10px 11px;border:1px solid var(--cream2);background:#fff;outline:none;transition:border-color .2s;border-radius:0}
 input:focus,select:focus{border-color:var(--bur2)}
 .grid{display:grid;gap:12px}
@@ -46,7 +46,7 @@ input:focus,select:focus{border-color:var(--bur2)}
 .seg{display:inline-flex;border:1px solid var(--cream2);margin-bottom:14px}
 .seg button{background:none;border:0;padding:8px 16px;cursor:pointer;color:var(--mute)}
 .seg button.on{background:var(--bur);color:var(--cream)}
-.btn{display:inline-block;background:var(--bur);color:var(--cream);border:0;padding:13px 22px;font-size:12.5px;letter-spacing:.18em;text-transform:uppercase;cursor:pointer;transition:background .2s,transform .1s;text-decoration:none}
+.btn{display:inline-block;background:var(--bur);color:var(--cream);border:0;padding:13px 22px;font-size:12.5px;letter-spacing:0;text-transform:none;cursor:pointer;transition:background .2s,transform .1s;text-decoration:none}
 .btn:hover{background:var(--bur2)}.btn:active{transform:scale(.98)}
 .btn.ghost{background:transparent;color:var(--bur);border:1px solid var(--bur)}
 .btn.ghost:hover{background:var(--bur);color:var(--cream)}
@@ -66,7 +66,7 @@ input:focus,select:focus{border-color:var(--bur2)}
 .flt:hover{box-shadow:0 6px 22px rgba(60,10,15,.08)}
 .frow{display:grid;grid-template-columns:1fr auto;gap:12px;padding:16px 18px;align-items:center}
 .times{display:flex;align-items:center;gap:14px}
-.t b{font-size:22px;font-weight:500;color:var(--ink)}.t small{display:block;color:var(--mute);font-size:12px;letter-spacing:.1em}
+.t b{font-size:22px;font-weight:500;color:var(--ink)}.t small{display:block;color:var(--mute);font-size:12px;letter-spacing:0}
 .dur{flex:1;text-align:center;font-size:12px;color:var(--mute);min-width:90px}
 .dur i{display:block;height:1px;background:var(--cream2);margin:5px 0;position:relative}
 .dur i:after{content:'✈';position:absolute;right:-4px;top:-9px;font-style:normal;color:var(--bur);font-size:12px}
@@ -74,7 +74,7 @@ input:focus,select:focus{border-color:var(--bur2)}
 .stop{color:var(--bur3)}
 .prices{display:flex;gap:6px}
 .pbtn{border:1px solid var(--cream2);background:var(--paper);padding:8px 12px;cursor:pointer;text-align:center;min-width:92px;transition:all .2s}
-.pbtn small{display:block;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+.pbtn small{display:block;font-size:10px;letter-spacing:0;text-transform:none;color:var(--mute)}
 .pbtn b{font-size:16px;color:var(--bur)}
 .pbtn:hover,.pbtn.on{border-color:var(--bur);background:var(--bur)}.pbtn:hover *,.pbtn.on *{color:var(--cream)!important}
 .pbtn.na{opacity:.35;pointer-events:none}
@@ -106,19 +106,19 @@ input:focus,select:focus{border-color:var(--bur2)}
 .pchip{border:1px solid var(--cream2);background:var(--paper);padding:6px 10px;cursor:pointer;font-size:13px}
 .pchip.on{background:var(--bur);color:var(--cream);border-color:var(--bur)}
 .plane{background:#fff;border:1px solid var(--cream2);border-radius:120px 120px 24px 24px;padding:60px 18px 24px;max-width:520px;margin:0 auto;overflow-x:auto}
-.cab{font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--bur3);text-align:center;margin:14px 0 6px}
+.cab{font-size:10.5px;letter-spacing:0;text-transform:none;color:var(--bur3);text-align:center;margin:14px 0 6px}
 .srow{display:flex;justify-content:center;align-items:center;gap:4px;margin:3px 0}
 .rn{width:22px;text-align:center;font-size:10.5px;color:var(--mute)}
 .seat{width:26px;height:26px;border:1px solid var(--cream2);background:var(--paper);border-radius:6px 6px 3px 3px;cursor:pointer;font-size:9px;color:var(--mute);transition:all .15s;padding:0}
 .seat.big{width:34px;height:32px}
 .seat:hover{border-color:var(--bur)}
-.seat.taken{background:#E6DFD5;border-color:#E6DFD5;cursor:not-allowed;color:transparent}
+.seat.taken{background:#E3E6EB;border-color:#E3E6EB;cursor:not-allowed;color:transparent}
 .seat.mine{background:var(--bur);border-color:var(--bur);color:var(--cream)}
 .seat.other{background:var(--bur3);border-color:var(--bur3);color:var(--cream)}
 .seat.exit{border-color:var(--gold)}
 .seat.off{opacity:.25;cursor:not-allowed}
 .aisle{width:16px}
-.exitrow{font-size:9px;color:var(--gold);letter-spacing:.1em;text-align:center}
+.exitrow{font-size:9px;color:var(--gold);letter-spacing:0;text-align:center}
 .slegend{display:flex;gap:14px;justify-content:center;font-size:12px;color:var(--mute);margin-top:12px;flex-wrap:wrap}
 .slegend i{display:inline-block;width:13px;height:13px;border-radius:3px;margin-right:4px;vertical-align:-2px;border:1px solid var(--cream2)}
 /* extras */
@@ -128,7 +128,7 @@ input:focus,select:focus{border-color:var(--bur2)}
 .opt h4{font-weight:500;font-size:15px}
 .opt p{font-size:12.5px;color:var(--mute)}
 .opt .pr{color:var(--bur);font-weight:600;white-space:nowrap}
-.tag{display:inline-block;font-size:10px;letter-spacing:.14em;text-transform:uppercase;background:var(--ok);color:#fff;padding:2px 6px;margin-left:6px;vertical-align:2px}
+.tag{display:inline-block;font-size:10px;letter-spacing:0;text-transform:none;background:var(--ok);color:#fff;padding:2px 6px;margin-left:6px;vertical-align:2px}
 .tag.d{background:var(--gold)}
 .hotel{display:grid;grid-template-columns:1fr auto;gap:6px;border:1px solid var(--cream2);padding:12px;margin-top:8px;cursor:pointer;background:var(--paper);transition:all .2s}
 .hotel.on{border-color:var(--bur);background:#fff;box-shadow:inset 0 0 0 1px var(--bur)}
@@ -138,21 +138,21 @@ input[type=checkbox],input[type=radio]{accent-color:var(--bur);width:17px;height
 .note{font-size:12.5px;color:var(--mute);background:var(--paper);border-left:3px solid var(--gold);padding:10px 12px;margin-top:10px}
 /* confirmation + passes */
 .conf{text-align:center;padding:26px 10px 10px}
-.conf .ref{font-size:40px;letter-spacing:.3em;color:var(--bur);font-weight:600;margin:6px 0}
+.conf .ref{font-size:40px;letter-spacing:0;color:var(--bur);font-weight:600;margin:6px 0}
 .tick{width:58px;height:58px;border-radius:50%;background:var(--bur);color:var(--cream);display:flex;align-items:center;justify-content:center;margin:0 auto 10px;font-size:28px;animation:pop .5s cubic-bezier(.3,1.6,.5,1)}
 @keyframes pop{from{transform:scale(0)}to{transform:scale(1)}}
 .passes{display:grid;gap:16px;margin-top:18px}
 .pass{display:grid;grid-template-columns:1fr 210px;background:#fff;border:1px solid var(--cream2);overflow:hidden;page-break-inside:avoid;break-inside:avoid}
 @media(max-width:700px){.pass{grid-template-columns:1fr}.stub{border-left:0!important;border-top:2px dashed var(--cream2)}}
 .ph{background:var(--bur);color:var(--cream);padding:10px 16px;display:flex;justify-content:space-between;align-items:baseline;grid-column:1/-1}
-.ph b{font-size:17px;letter-spacing:.04em}.ph small{font-size:10px;letter-spacing:.2em;text-transform:uppercase;opacity:.8}
+.ph b{font-size:17px;letter-spacing:.04em}.ph small{font-size:10px;letter-spacing:0;text-transform:none;opacity:.8}
 .pb{padding:14px 16px}
 .route{display:flex;align-items:center;gap:14px;margin:4px 0 12px}
 .route .c{font-size:34px;font-weight:600;color:var(--bur);line-height:1}
 .route .c small{display:block;font-size:11px;font-weight:400;color:var(--mute);letter-spacing:.06em}
 .route .ar{flex:1;text-align:center;color:var(--bur3);font-size:18px}
 .kv{display:grid;grid-template-columns:repeat(4,1fr);gap:8px 10px}
-.kv div small{display:block;font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--mute)}
+.kv div small{display:block;font-size:9.5px;letter-spacing:0;text-transform:none;color:var(--mute)}
 .kv div b{font-size:14px;font-weight:600}
 .stub{border-left:2px dashed var(--cream2);padding:14px 16px;display:flex;flex-direction:column;justify-content:space-between;gap:8px}
 .bar{height:46px;display:block;width:100%}
@@ -377,7 +377,7 @@ function buildPax(){
 function vPax(){
  const nats=['Russia','Belarus','Kazakhstan','Uzbekistan','Armenia','Azerbaijan','Georgia','Kyrgyzstan','Tajikistan','Turkmenistan','China','Mongolia','Türkiye','India','United Kingdom','Germany','France','United States','Other'];
  $('#view').innerHTML=`<div class="view two"><div><h2>Who's travelling?</h2><p class="lead">Enter names exactly as they appear on each passport.</p>
- ${S.pax.map((p,i)=>`<div class="card"><div style="display:flex;justify-content:space-between;margin-bottom:10px"><b style="color:var(--bur)">Passenger ${i+1}</b><span style="font-size:12px;color:var(--mute);letter-spacing:.12em;text-transform:uppercase">${{ADT:'Adult',CHD:'Child',INF:'Infant'}[p.t]}</span></div>
+ ${S.pax.map((p,i)=>`<div class="card"><div style="display:flex;justify-content:space-between;margin-bottom:10px"><b style="color:var(--bur)">Passenger ${i+1}</b><span style="font-size:12px;color:var(--mute);letter-spacing:0;text-transform:none">${{ADT:'Adult',CHD:'Child',INF:'Infant'}[p.t]}</span></div>
   <div class="grid" style="grid-template-columns:110px 1fr 1fr;gap:10px">
    <div><label class="f">Title</label><select data-p="${i}" data-k="title">${(p.t==='ADT'?['Mr','Mrs','Ms','Dr']:['Mstr','Miss']).map(t=>`<option ${p.title===t?'selected':''}>${t}</option>`).join('')}</select></div>
    <div><label class="f">First name</label><input type="text" data-p="${i}" data-k="first" value="${esc(p.first)}"></div>
@@ -433,7 +433,7 @@ function drawSeats(){
  <div class="legs">${segs.map((s,i)=>`<button class="pchip ${i===curSeg?'on':''}" data-seg="${i}">${s.leg.o} → ${s.leg.d} · ${s.leg.no}</button>`).join('')}</div>
  <div class="paxsel">${seatPax().map(i=>`<button class="pchip ${i===curPax?'on':''}" data-px="${i}">${esc(S.pax[i].first||'Passenger')} ${esc(S.pax[i].last)} · ${mine[i]||'no seat'}</button>`).join('')}</div>
  <div class="plane">${rows}</div>
- <div class="slegend"><span><i style="background:var(--paper)"></i>Available</span><span><i style="background:#E6DFD5"></i>Taken</span><span><i style="background:var(--bur)"></i>Selected</span><span><i style="border-color:var(--gold)"></i>Exit row (15+, able to assist)</span></div>
+ <div class="slegend"><span><i style="background:var(--paper)"></i>Available</span><span><i style="background:#E3E6EB"></i>Taken</span><span><i style="background:var(--bur)"></i>Selected</span><span><i style="border-color:var(--gold)"></i>Exit row (15+, able to assist)</span></div>
  <div class="nav"><button class="btn ghost" id="back">← Passengers</button><button class="btn" id="next">${curSeg<segs.length-1?'Next flight':'Bags & extras'}</button></div></div>${summary()}</div>`;
  document.querySelectorAll('[data-seg]').forEach(b=>b.onclick=()=>{curSeg=+b.dataset.seg;curPax=seatPax()[0];drawSeats()});
  document.querySelectorAll('[data-px]').forEach(b=>b.onclick=()=>{curPax=+b.dataset.px;drawSeats()});
@@ -576,18 +576,18 @@ function finalize(){
   hotel:S.extras.hotelOn?hotelsFor(S.to).find(h=>h.id===S.extras.hotel).n:null,car:S.extras.carOn?CARS.find(c=>c.id===S.extras.car).n:null,nights:nights(),dest:S.to};
  try{const all=JSON.parse(localStorage.getItem('sov_bookings')||'{}');all[ref]=BK;localStorage.setItem('sov_bookings',JSON.stringify(all))}catch(e){}
 }
-function barcode(s){let x=0,bars='';const w=200;let i=0;while(x<w){const v=h32(s+i++);const bw=1+v%3,gap=1+(v>>3)%2;bars+=`<rect x="${x}" y="0" width="${bw}" height="46"/>`;x+=bw+gap}return `<svg class="bar" viewBox="0 0 ${w} 46" preserveAspectRatio="none" fill="#2A1A1A">${bars}</svg>`}
+function barcode(s){let x=0,bars='';const w=200;let i=0;while(x<w){const v=h32(s+i++);const bw=1+v%3,gap=1+(v>>3)%2;bars+=`<rect x="${x}" y="0" width="${bw}" height="46"/>`;x+=bw+gap}return `<svg class="bar" viewBox="0 0 ${w} 46" preserveAspectRatio="none" fill="#161B2B">${bars}</svg>`}
 function passesHtml(bk){
  return bk.segs.map(sg=>bk.pax.map((p,i)=>{if(p.t==='INF')return '';
   const a=localParts(sg.dep,sg.o),b=localParts(sg.arr,sg.d);const board=localParts(sg.dep-40*6e4,sg.o);
   const infant=bk.pax.filter(x=>x.t==='INF')[bk.pax.filter(x=>x.t!=='INF').indexOf(p)];
   const zone=sg.cab==='F'||sg.cab==='J'?'1':sg.cab==='W'?'2':(p.ff?'2':'3');
-  return `<div class="pass"><div class="ph"><b>Советские <small style="letter-spacing:.2em">Sovietskyie</small></b><small>${CAB[sg.cab].n} · Booking pass</small></div>
-  <div class="pb"><div style="font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--mute)">Passenger</div><div style="font-size:17px;font-weight:600">${esc((p.last+' / '+p.first+' '+p.title).toUpperCase())}${infant?` <span style="font-size:12px;font-weight:400;color:var(--mute)">+ infant ${esc(infant.first)}</span>`:''}</div>
+  return `<div class="pass"><div class="ph"><b>Советские <small style="letter-spacing:0">Sovietskyie</small></b><small>${CAB[sg.cab].n} · Booking pass</small></div>
+  <div class="pb"><div style="font-size:11px;letter-spacing:0;text-transform:none;color:var(--mute)">Passenger</div><div style="font-size:17px;font-weight:600">${esc((p.last+' / '+p.first+' '+p.title).toUpperCase())}${infant?` <span style="font-size:12px;font-weight:400;color:var(--mute)">+ infant ${esc(infant.first)}</span>`:''}</div>
    <div class="route"><div class="c">${sg.o}<small>${esc(A[sg.o][0])}</small></div><div class="ar">— ✈ —</div><div class="c" style="text-align:right">${sg.d}<small>${esc(A[sg.d][0])}</small></div></div>
    <div class="kv"><div><small>Flight</small><b>${sg.no}</b></div><div><small>Date</small><b>${fmtDate(a.day,{day:'2-digit',month:'short'})}</b></div><div><small>Departs</small><b>${a.hm}</b></div><div><small>Arrives</small><b>${b.hm}${b.day>a.day?' <sup>+'+Math.round((b.day-a.day)/DAYMS)+'</sup>':''}</b></div>
    <div><small>Boarding</small><b>${board.hm}</b></div><div><small>Gate</small><b>${sg.gate}</b></div><div><small>Seat</small><b>${sg.seats[i]||'—'}</b></div><div><small>Zone</small><b>${zone}</b></div></div></div>
-  <div class="stub"><div><div style="font-size:9.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--mute)">Booking ref</div><div style="font-size:22px;font-weight:600;letter-spacing:.2em;color:var(--bur)">${bk.ref}</div>
+  <div class="stub"><div><div style="font-size:9.5px;letter-spacing:0;text-transform:none;color:var(--mute)">Booking ref</div><div style="font-size:22px;font-weight:600;letter-spacing:0;color:var(--bur)">${bk.ref}</div>
    <div style="font-size:12px;margin-top:4px">${sg.no} · Seat ${sg.seats[i]||'—'} · ${sg.o}→${sg.d}</div><div style="font-size:11px;color:var(--mute)">E-ticket ${p.tkt}</div>
    <div style="font-size:11px;color:var(--mute)">Bags: ${sg.bags+(p.extra[sg.dir]||0)} checked${p.ff?' · Red Star':''}</div></div>${barcode(bk.ref+p.tkt+sg.no)}</div></div>`}).join('')).join('');
 }
@@ -614,7 +614,7 @@ function showBooking(bk,isNew){
 function vManage(){
  $('#steps').style.display='none';
  $('#view').innerHTML=`<div class="view manage"><h2>Manage your booking</h2><p class="lead">Find your booking to view or print your booking passes.</p>
- <div class="card"><div class="grid"><div><label class="f">Booking reference</label><input type="text" id="mref" maxlength="6" style="text-transform:uppercase;letter-spacing:.2em"></div><div><label class="f">Surname</label><input type="text" id="mlast"></div></div>
+ <div class="card"><div class="grid"><div><label class="f">Booking reference</label><input type="text" id="mref" maxlength="6" style="text-transform:none;letter-spacing:0"></div><div><label class="f">Surname</label><input type="text" id="mlast"></div></div>
  <div class="err" id="merr"></div><div class="nav"><span></span><button class="btn" id="find">Find booking</button></div></div>
  <p style="font-size:12px;color:var(--mute)">Bookings are saved on the device they were made on.</p></div>`;
  $('#find').onclick=()=>{let all={};try{all=JSON.parse(localStorage.getItem('sov_bookings')||'{}')}catch(e){}
@@ -625,8 +625,12 @@ function vManage(){
 function setTab(t){$('#view').classList.add('anim');setTimeout(()=>$('#view').classList.remove('anim'),450);document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('on',b.dataset.t===t));if(t==='book')go(0);else vManage()}
 document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>setTab(b.dataset.t));
 // deep link: ?from=SVO&to=AER (used by destination tiles when opened directly)
-try{const q=new URLSearchParams(location.search);const f=q.get('from'),t=q.get('to');if(f&&A[f.toUpperCase()])S.from=f.toUpperCase();if(t&&A[t.toUpperCase()])S.to=t.toUpperCase()}catch(e){}
+try{const q=new URLSearchParams(location.search);const f=q.get('from'),t=q.get('to');if(f&&A[f.toUpperCase()])S.from=f.toUpperCase();if(t&&A[t.toUpperCase()])S.to=t.toUpperCase();if(/^\d{4}-\d\d-\d\d$/.test(q.get('d')||''))S.dep=q.get('d');if(/^\d{4}-\d\d-\d\d$/.test(q.get('r')||''))S.ret=q.get('r')}catch(e){}
 go(0);
 </script>
-</body>
+<style id="theme">html,body{background:#fff!important}body,button,input,select,textarea,table{font-family:'Golos Text',system-ui,sans-serif!important}
+*{font-style:normal!important}h1,h2,h3{font-weight:600!important;letter-spacing:-.01em}
+.crumbs,nav[aria-label=Breadcrumb],.eyebrow,.eye,.brand{display:none!important}[data-reveal],.reveal{opacity:1!important;transform:none!important}
+.masthead{border-bottom:0!important;padding-top:28px!important;margin-bottom:18px!important}.fn,td{font-variant-numeric:tabular-nums}.fn{font-family:'PT Sans Narrow',sans-serif!important;font-size:17px}
+button,.btn,.tab{border-radius:6px!important}input,select{border-radius:6px!important}</style></body>
 </html>
