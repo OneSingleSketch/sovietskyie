@@ -1,0 +1,257 @@
+<!DOCTYPE html><meta name="robots" content="noindex, nofollow">
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Советские · Route Map</title>
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+:root{--bur:#5B0E16;--bur2:#7A1A24;--bur3:#9B2C36;--cream:#F4EBDD;--cream2:#EADCC6;--paper:#FBF6EE;--ink:#2A1A1A;--mute:#7C6A62;--line:rgba(91,14,22,.14);--sea:#DCE5E6}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:var(--cream);font-family:'Lora',Georgia,serif;color:var(--ink)}
+.wrap{display:flex;flex-direction:column;height:100vh;min-height:560px}
+header{display:flex;align-items:flex-end;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:16px 22px 12px;border-bottom:1px solid var(--line)}
+.brand{font-size:15px;font-weight:600;letter-spacing:.06em;color:var(--bur2)}.brand small{font-size:10.5px;font-weight:400;letter-spacing:.2em;text-transform:uppercase;color:var(--mute);margin-left:6px}
+h1{font-weight:500;font-size:26px;color:var(--bur);margin-top:2px}
+.stats{display:flex;gap:22px}
+.stat b{display:block;font-size:22px;font-weight:600;color:var(--bur);font-variant-numeric:tabular-nums}
+.stat span{font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+.main{flex:1;display:flex;min-height:0}
+.mapbox{position:relative;flex:1;display:flex}
+#map{flex:1;min-height:320px;background:var(--sea)}
+aside{width:350px;display:flex;flex-direction:column;border-left:1px solid var(--line);background:var(--cream);min-height:0}
+.search{padding:14px 16px 10px;border-bottom:1px solid var(--line);position:relative}
+.search input{width:100%;font:inherit;font-size:14px;padding:10px 12px 10px 34px;border:1px solid var(--cream2);background:#FBF6EE url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 24 24' fill='none' stroke='%237C6A62' stroke-width='2.4'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m20 20-4-4'/%3E%3C/svg%3E") no-repeat 11px center;color:var(--ink);outline:none;transition:border-color .2s}
+.search input:focus{border-color:var(--bur2)}
+.sugg{position:absolute;left:16px;right:16px;top:54px;background:#fff;border:1px solid var(--cream2);z-index:900;max-height:260px;overflow:auto;box-shadow:0 10px 28px rgba(60,10,15,.12);display:none}
+.sugg.open{display:block}
+.sugg div{padding:8px 12px;cursor:pointer;font-size:14px;display:flex;justify-content:space-between}
+.sugg div small{color:var(--mute);letter-spacing:.1em}
+.sugg div.on,.sugg div:hover{background:var(--paper);color:var(--bur)}
+.hubs{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.chip{font:inherit;font-size:11.5px;letter-spacing:.06em;padding:4px 9px;border:1px solid var(--cream2);background:transparent;color:var(--bur);cursor:pointer;transition:all .2s}
+.chip:hover,.chip.on{background:var(--bur);color:var(--cream);border-color:var(--bur)}
+.filters{display:flex;gap:0;margin-top:10px;border:1px solid var(--cream2);width:max-content}
+.filters button{font:inherit;font-size:11.5px;padding:5px 10px;border:0;background:none;color:var(--mute);cursor:pointer}
+.filters button.on{background:var(--bur);color:var(--cream)}
+.panel{flex:1;overflow-y:auto;padding:0 0 12px}
+.panel::-webkit-scrollbar{width:6px}.panel::-webkit-scrollbar-thumb{background:var(--cream2)}
+.intro{padding:18px;color:var(--mute);font-size:14px;line-height:1.6}
+.intro em{color:var(--bur);font-style:normal;font-weight:600}
+.top5{margin-top:14px}
+.top5 h4{font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--bur2);font-weight:500;margin-bottom:6px}
+.top5 div{display:flex;justify-content:space-between;padding:6px 0;border-top:1px solid var(--line);font-size:13px;color:var(--ink);cursor:pointer}
+.top5 div:hover{color:var(--bur)}
+.sel{padding:16px 18px 10px;animation:fade .35s ease}
+.selhead{display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+.sel .code{font-size:12px;letter-spacing:.2em;color:var(--bur2)}
+.sel h2{font-weight:500;font-size:22px;color:var(--bur);line-height:1.2;margin:2px 0 6px}
+.sel .meta{font-size:12.5px;color:var(--mute)}
+.x{border:1px solid var(--cream2);background:transparent;color:var(--mute);width:30px;height:30px;cursor:pointer;font-size:16px;flex:none}
+.x:hover{color:var(--bur);border-color:var(--bur)}
+.badge{display:inline-block;font-size:10px;letter-spacing:.16em;text-transform:uppercase;background:var(--bur);color:var(--cream);padding:2px 7px;margin-left:6px;vertical-align:middle}
+.list{list-style:none}
+.list li{display:grid;grid-template-columns:1fr auto;gap:2px 10px;padding:10px 18px;border-top:1px solid var(--line);cursor:pointer;transition:background .15s}
+.list li:hover,.list li.hov{background:#FBF6EE}
+.dest{font-size:14.5px;font-weight:500}
+.dest small{font-size:11px;letter-spacing:.12em;color:var(--mute);margin-left:4px}
+.price{text-align:right;font-size:14px;color:var(--bur);font-weight:600}
+.price small{display:block;font-size:10px;font-weight:400;letter-spacing:.1em;color:var(--mute);text-transform:uppercase}
+.sub{font-size:12px;color:var(--mute)}
+.book{display:block;margin:12px 18px 10px;text-align:center;font-size:12px;letter-spacing:.18em;text-transform:uppercase;text-decoration:none;color:var(--cream);background:var(--bur);padding:12px;transition:background .2s}
+.book:hover{background:var(--bur2)}
+@keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+.rt{transition:opacity .25s,stroke-width .2s}
+.leaflet-tooltip.tip{font-family:'Lora',serif;background:var(--bur);color:var(--cream);border:0;border-radius:0;box-shadow:0 6px 18px rgba(60,10,15,.25);font-size:12.5px;padding:5px 9px}
+.leaflet-tooltip.tip:before{display:none}
+.leaflet-tooltip.lbl{background:transparent;border:0;box-shadow:none;font-family:'Lora',serif;font-size:11px;font-weight:600;letter-spacing:.08em;color:var(--bur);padding:0 0 0 2px;text-shadow:0 0 3px #F4EBDD,0 0 3px #F4EBDD,0 0 3px #F4EBDD}
+.leaflet-tooltip.lbl:before{display:none}
+.leaflet-control-zoom a{font-family:'Lora',serif;color:var(--bur)!important;border-radius:0!important}
+.leaflet-bar{border-radius:0!important;border:1px solid var(--cream2)!important;box-shadow:none!important}
+.leaflet-container{font-family:'Lora',serif}
+.leaflet-control-attribution{background:rgba(244,235,221,.8)!important;font-size:10px}
+.legend{position:absolute;left:12px;bottom:12px;z-index:500;background:rgba(244,235,221,.94);padding:8px 11px;font-size:11.5px;color:var(--mute);display:flex;gap:14px;align-items:center;border:1px solid var(--line)}
+.legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px;vertical-align:-1px}
+.reset{position:absolute;right:12px;top:12px;z-index:500;font:inherit;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;background:var(--paper);color:var(--bur);border:1px solid var(--cream2);padding:7px 11px;cursor:pointer;opacity:0;pointer-events:none;transition:opacity .25s}
+.reset.on{opacity:1;pointer-events:auto}
+.reset:hover{background:var(--bur);color:var(--cream)}
+.loading{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;z-index:400;color:var(--mute);font-size:13px;letter-spacing:.14em;text-transform:uppercase;pointer-events:none;transition:opacity .4s}
+@media (max-width:760px){
+ .main{flex-direction:column}
+ .mapbox{flex:none;height:52vh}
+ aside{width:auto;border-left:0;border-top:1px solid var(--line)}
+ .stats{gap:14px}.stat b{font-size:18px}
+ h1{font-size:22px}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+ <header>
+  <div><div class="brand">Советские <small>Sovietskyie</small></div><h1>Where we fly</h1></div>
+  <div class="stats">
+   <div class="stat"><b id="sD">0</b><span>Destinations</span></div>
+   <div class="stat"><b id="sC">0</b><span>Countries</span></div>
+   <div class="stat"><b id="sR">0</b><span>Routes</span></div>
+   <div class="stat"><b id="sW">0</b><span>Flights / week</span></div>
+  </div>
+ </header>
+ <div class="main">
+  <div class="mapbox"><div id="map"></div><div class="loading" id="loading">Loading map…</div>
+   <button class="reset" id="reset">↺ All routes</button>
+   <div class="legend"><span><i style="background:#5B0E16"></i>Hub</span><span><i style="background:#fff;border:2px solid #7A1A24;width:9px;height:9px"></i>Destination</span></div>
+  </div>
+  <aside>
+   <div class="search">
+    <input id="q" placeholder="Search a city or airport code" autocomplete="off" aria-label="Search airports">
+    <div class="sugg" id="sugg" role="listbox"></div>
+    <div class="hubs" id="hubs"></div>
+    <div class="filters" id="filters"><button data-f="all" class="on">All</button><button data-f="dom">Russia</button><button data-f="intl">International</button></div>
+   </div>
+   <div class="panel" id="panel"></div>
+  </aside>
+ </div>
+</div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script>
+const D={"a":{"LED":["Saint Petersburg","RU",59.8,30.262,3],"SVO":["Moscow Sheremetyevo","RU",55.973,37.415,3],"VKO":["Moscow Vnukovo","RU",55.596,37.267,3],"DME":["Moscow Domodedovo","RU",55.409,37.906,3],"AER":["Sochi","RU",43.45,39.957,3],"KGD":["Kaliningrad","RU",54.89,20.593,2],"SVX":["Yekaterinburg","RU",56.743,60.803,5],"KUF":["Samara","RU",53.505,50.164,4],"MRV":["Mineralnye Vody","RU",44.225,43.082,3],"KZN":["Kazan","RU",55.606,49.279,3],"MSQ":["Minsk","BY",53.882,28.031,3],"UFA":["Ufa","RU",54.557,55.874,5],"GOJ":["Nizhny Novgorod","RU",56.23,43.784,3],"CEE":["Cherepovets","RU",59.274,38.016,3],"CEK":["Chelyabinsk","RU",55.306,61.504,5],"VOG":["Volgograd","RU",48.783,44.346,3],"REN":["Orenburg","RU",51.796,55.457,5],"STW":["Stavropol","RU",45.109,42.113,3],"MMK":["Murmansk","RU",68.782,32.751,3],"NBC":["Nizhnekamsk","RU",55.565,52.093,3],"MCX":["Makhachkala","RU",42.817,47.652,3],"PKX":["Beijing Daxing","CN",39.509,116.411,8],"VVO":["Vladivostok","RU",43.399,132.148,10],"AYT":["Antalya","TR",36.899,30.801,3],"NYM":["Nadym","RU",65.481,72.699,5],"TJM":["Tyumen","RU",57.19,65.324,5],"PVG":["Shanghai","CN",31.144,121.808,8],"GSV":["Saratov","RU",51.712,46.171,4],"UKK":["Oskemen","KZ",50.037,82.494,5],"KGF":["Karaganda","KZ",49.671,73.334,5],"SGC":["Surgut","RU",61.344,73.402,5],"URA":["Oral","KZ",51.151,51.543,5],"ALA":["Almaty","KZ",43.352,77.04,5],"IST":["Istanbul","TR",41.262,28.742,3],"NNM":["Naryan-Mar","RU",67.64,53.122,3],"AKX":["Aktobe","KZ",50.246,57.207,5],"ASB":["Ashgabat","TM",37.987,58.361,5],"BQS":["Blagoveshchensk","RU",50.425,127.412,9],"CIT":["Shymkent","KZ",42.364,69.479,5],"DZN":["Zhezkazgan","KZ",47.708,67.733,5],"EVN":["Yerevan","AM",40.147,44.396,4],"GUW":["Atyrau","KZ",47.122,51.821,5],"HTA":["Chita","RU",52.026,113.306,9],"IJK":["Izhevsk","RU",56.828,53.458,4],"KRW":["Turkmenbashi","TM",40.063,53.007,5],"NJC":["Nizhnevartovsk","RU",60.949,76.484,5],"ULV":["Ulyanovsk","RU",54.268,48.227,4],"SCO":["Aktau","KZ",43.86,51.092,5],"UBN":["Ulaanbaatar","MN",47.647,106.82,8],"GYD":["Baku","AZ",40.468,50.047,4],"IKT":["Irkutsk","RU",52.268,104.389,8],"KJA":["Krasnoyarsk","RU",56.173,92.493,7],"OMS":["Omsk","RU",54.967,73.311,6],"SCW":["Syktyvkar","RU",61.647,50.845,3],"SLY":["Salekhard","RU",66.591,66.611,5],"URC":["Urumqi","CN",43.907,87.474,8],"ARH":["Arkhangelsk","RU",64.6,40.717,3],"BAX":["Barnaul","RU",53.364,83.538,7],"DYR":["Anadyr","RU",64.735,177.741,12],"GDZ":["Gelendzhik","RU",44.582,38.013,3],"HMA":["Khanty-Mansiysk","RU",61.028,69.086,5],"HSA":["Turkistan","KZ",43.313,68.549,5],"NCU":["Nukus","UZ",42.488,59.623,5],"PKC":["Petropavlovsk-Kamchatsky","RU",53.168,158.454,12],"RGK":["Gorno-Altaysk","RU",51.967,85.834,7],"TBS":["Tbilisi","GE",41.669,44.955,4],"ABA":["Abakan","RU",53.74,91.385,7],"ASF":["Astrakhan","RU",46.283,48.006,4],"IKA":["Tehran","IR",35.416,51.152,3.5],"NOZ":["Novokuznetsk","RU",53.811,86.877,7],"PEE":["Perm","RU",57.915,56.021,5],"YKS":["Yakutsk","RU",62.093,129.771,9],"UUS":["Yuzhno-Sakhalinsk","RU",46.889,142.718,11],"CSY":["Cheboksary","RU",56.09,47.347,3],"KRR":["Krasnodar","RU",45.035,39.171,3],"TAS":["Tashkent","UZ",41.258,69.281,5],"NQZ":["Astana","KZ",51.022,71.467,5],"NAJ":["Nakhchivan","AZ",39.189,45.459,4],"UGC":["Urgench","UZ",41.584,60.642,5],"UUD":["Ulan-Ude","RU",51.808,107.438,8],"BHK":["Bukhara","UZ",39.775,64.483,5],"DXB":["Dubai","AE",25.253,55.364,4],"FRU":["Bishkek","KG",43.061,74.478,6],"GNJ":["Ganja","AZ",40.738,46.318,4],"KHV":["Khabarovsk","RU",48.528,135.188,10],"OVB":["Novosibirsk","RU",55.013,82.651,7],"NUX":["Novy Urengoy","RU",66.069,76.52,5],"NSK":["Norilsk","RU",69.311,87.332,7],"OGZ":["Vladikavkaz","RU",43.205,44.607,3],"KSN":["Kostanay","KZ",53.207,63.55,5],"SSH":["Sharm el-Sheikh","EG",27.977,34.395,2],"KVX":["Kirov","RU",58.503,49.348,3],"GDX":["Magadan","RU",59.911,150.72,11],"NMA":["Namangan","UZ",40.984,71.557,5],"TOF":["Tomsk","RU",56.38,85.208,7],"BUS":["Batumi","GE",41.61,41.6,4],"DYU":["Dushanbe","TJ",38.543,68.825,5],"HYD":["Hyderabad","IN",17.231,78.43,5.5],"KUT":["Kutaisi","GE",42.177,42.482,4],"DEL":["Delhi","IN",28.567,77.103,5.5],"HAN":["Hanoi","VN",21.221,105.807,7],"NOJ":["Noyabrsk","RU",63.183,75.27,5],"GOI":["Goa","IN",15.381,73.831,5.5],"GRV":["Grozny","RU",43.388,45.699,3],"MJZ":["Mirny","RU",62.535,114.039,9],"CCU":["Kolkata","IN",22.655,88.447,5.5],"DOH":["Doha","QA",25.273,51.608,3],"HAV":["Havana","CU",22.989,-82.409,-5],"HRG":["Hurghada","EG",27.178,33.799,2],"PEK":["Beijing Capital","CN",40.08,116.585,8],"VRA":["Varadero","CU",23.034,-81.435,-5],"HRB":["Harbin","CN",45.623,126.25,8],"DAC":["Dhaka","BD",23.843,90.398,6],"TLV":["Tel Aviv","IL",32.011,34.887,2],"SKD":["Samarkand","UZ",39.7,66.984,5]},"r":[["LED","SVO",176,70,173],["LED","VKO",142,70,178],["AER","SVO",140,125,281],["KGD","SVO",138,95,240],["SVO","SVX",132,120,120],["KGD","LED",120,80,203],["KUF","SVO",104,85,213],["MRV","SVO",100,120,289],["AER","LED",98,155,316],["KZN","SVO",98,75,198],["MSQ","SVO",98,70,179],["SVO","UFA",98,105,254],["LED","SVX",90,145,291],["DME","SVX",84,120,288],["AER","SVX",78,165,330],["GOJ","SVO",78,55,118],["CEE","SVX",76,115,284],["CEK","SVO",74,125,265],["SVO","VOG",74,90,189],["AER","DME",70,120,256],["REN","SVO",70,110,261],["STW","SVO",68,110,274],["MMK","SVO",66,125,258],["NBC","SVO",64,85,220],["DME","LED",60,75,154],["MCX","SVO",60,135,293],["PKX","VVO",58,115,290],["AER","KGD",56,150,240],["AYT","SVO",56,175,395],["LED","MMK",56,95,240],["NYM","VKO",52,170,346],["TJM","VKO",52,140,298],["PKX","SVO",50,395,557],["PVG","SVO",50,460,576],["GSV","SVO",48,75,199],["KZN","MCX",48,125,281],["MMK","VKO",48,130,236],["SVX","UKK",48,130,231],["KGF","SVX",46,105,212],["MCX","VKO",46,135,272],["SGC","VKO",46,165,328],["SVO","URA",46,95,201],["AER","KZN",44,130,304],["AER","VKO",44,120,272],["ALA","SVO",44,225,428],["CEK","LED",44,150,323],["DME","MSQ",44,70,149],["IST","SVO",44,145,257],["NBC","VKO",44,90,205],["NNM","VKO",44,130,267],["REN","VKO",44,110,263],["AER","VOG",42,75,187],["AKX","SVO",42,120,292],["ASB","SVO",42,195,375],["BQS","VVO",42,85,211],["CIT","SVX",42,140,282],["DZN","SVX",42,100,221],["EVN","SVX",42,170,307],["GSV","SVX",42,100,270],["GUW","SVX",42,110,236],["HTA","VVO",42,135,269],["IJK","SVX",42,60,150],["KGD","MRV",42,155,309],["KRW","SVX",42,155,245],["KUF","MCX",42,110,248],["KUF","VKO",42,85,215],["MCX","NJC",42,210,404],["MCX","ULV",42,115,262],["MSQ","VKO",42,70,170],["SCO","SVX",42,135,217],["SVO","UBN",42,320,493],["SVO","UKK",42,220,457],["SVX","VOG",42,120,278],["VKO","VVO",42,435,846],["CEE","LED",40,60,140],["CEE","MSQ",40,85,192],["GOJ","MRV",40,120,269],["GOJ","MSQ",40,95,188],["GOJ","SVX",40,95,190],["GYD","SVO",40,155,335],["IKT","KJA",40,85,186],["IKT","VVO",40,170,325],["KGD","MSQ",40,60,130],["KJA","OMS",40,105,241],["LED","MRV",40,155,306],["LED","NNM",40,120,278],["LED","SCW",40,100,250],["LED","SLY",40,155,298],["MMK","MSQ",40,140,245],["MRV","SVX",40,150,387],["NNM","SVO",40,130,275],["OMS","SVX",40,80,211],["REN","SVX",40,70,168],["SCW","VKO",40,95,238],["SGC","SVX",40,85,217],["SLY","SVX",40,105,250],["STW","SVX",40,145,243],["STW","VKO",40,110,263],["SVX","UFA",40,55,138],["URC","VVO",40,250,451],["VKO","VOG",40,90,217],["AER","MCX",38,70,174],["ALA","CEK",38,140,299],["ARH","LED",38,80,200],["ARH","VKO",38,95,97],["BAX","SVX",38,125,288],["CEE","MRV",38,145,281],["CEK","URC",38,170,390],["DYR","VKO",38,440,569],["GDZ","SVO",38,115,274],["HMA","SVX",38,75,176],["HMA","VKO",38,150,320],["HSA","SVO",38,195,350],["IST","MRV",38,110,219],["KUF","MRV",38,105,224],["KUF","SVX",38,80,201],["MCX","MSQ",38,150,316],["MSQ","ULV",38,110,217],["NCU","SVX",38,135,263],["PKC","SVO",38,465,650],["RGK","SVX",38,135,255],["SVO","TBS",38,140,282],["SVO","ULV",38,75,197],["SVX","URA",38,85,199],["ULV","VKO",38,75,197],["ABA","SVX",36,150,300],["ASF","MRV",36,60,130],["AYT","MCX",36,130,305],["DYR","VVO",36,255,478],["EVN","MRV",36,60,147],["GUW","SVO",36,120,277],["IKA","SVX",36,195,374],["KJA","NOZ",36,60,136],["KZN","SVX",36,75,180],["LED","MSQ",36,75,176],["MCX","MRV",36,55,136],["MCX","PEE",36,145,297],["MCX","SGC",36,200,309],["MCX","SVX",36,145,293],["MSQ","SVX",36,160,332],["NOZ","SVX",36,135,249],["SCW","SVX",36,80,200],["SLY","VKO",36,155,300],["SVO","YKS",36,345,261],["UUS","VVO",36,85,218],["AER","CSY",34,130,255],["AER","MRV",34,45,102],["AER","MSQ",34,125,287],["ALA","SVX",34,150,303],["ARH","SVX",34,120,285],["CEE","VKO",34,55,120],["CSY","VKO",34,70,170],["DZN","SVO",34,170,289],["GDZ","SVX",34,165,343],["GSV","MCX",34,95,235],["IJK","MCX",34,135,285],["IKT","SVO",34,295,456],["KGD","SVX",34,185,307],["KRR","SVO",34,110,261],["MCX","TAS",34,145,320],["MCX","TJM",34,160,310],["MRV","NQZ",34,170,332],["NAJ","SVX",34,175,327],["NQZ","SVO",34,175,386],["PKC","VKO",34,470,609],["RGK","VKO",34,225,420],["SVX","TAS",34,150,294],["SVX","UGC",34,145,294],["SVX","VKO",34,120,237],["UUD","VVO",34,155,318],["AER","CEK",32,160,347],["AER","SCW",32,170,328],["AKX","SVX",32,80,180],["ASF","LED",32,150,302],["ASF","SVX",32,125,275],["BHK","MCX",32,125,277],["CSY","MSQ",32,110,246],["DME","MRV",32,115,276],["DXB","SVO",32,270,520],["FRU","MCX",32,170,337],["GNJ","SVX",32,165,330],["HMA","SVO",32,150,264],["HSA","SVX",32,135,264],["IJK","SVO",32,90,222],["IJK","VKO",32,95,97],["KGD","MCX",32,180,359],["KGD","VKO",32,95,199],["KHV","VVO",32,70,157],["LED","VOG",32,130,276],["MCX","OVB",32,210,421],["MRV","NUX",32,235,415],["NSK","VKO",32,215,406],["OGZ","SVX",32,150,268],["SVX","UBN",32,230,447],["VKO","YKS",32,345,262],["BQS","SVX",30,295,298],["CEK","OVB",30,115,232],["CSY","LED",30,100,101],["FRU","SVO",30,220,456],["GOJ","VKO",30,55,131],["GYD","SVX",30,160,271],["KJA","RGK",30,70,154],["KSN","SVX",30,60,146],["MCX","NBC",30,125,295],["MCX","UFA",30,125,249],["NBC","SVX",30,65,168],["OMS","VKO",30,170,336],["PVG","VVO",30,165,293],["SLY","SVO",30,155,305],["SSH","SVO",30,240,428],["AER","KVX",28,145,250],["AER","NNM",28,215,361],["AYT","MRV",28,115,254],["CEE","SVO",28,55,108],["CEK","NOZ",28,130,288],["CEK","SLY",28,115,240],["CSY","MCX",28,130,277],["CSY","SVO",28,70,176],["CSY","SVX",28,80,174],["DYR","SVO",28,435,742],["EVN","SVO",28,150,335],["GDX","SVO",28,410,569],["GDX","VKO",28,410,664],["GDX","VVO",28,165,348],["GSV","LED",28,115,114],["GSV","VKO",28,75,188],["KGF","SVO",28,185,419],["KHV","SVX",28,330,492],["KJA","VVO",28,225,416],["KVX","SVO",28,80,205],["LED","MCX",28,175,327],["MCX","NMA",28,155,288],["MRV","TAS",28,170,359],["NOZ","VKO",28,225,368],["OVB","SVX",28,115,295],["PEE","VKO",28,105,224],["PKC","VVO",28,160,431],["SCO","SVO",28,135,277],["SVO","TJM",28,135,281],["SVO","UGC",28,180,349],["SVX","TOF",28,125,252],["SVX","VVO",28,345,487],["ABA","CEK",26,150,306],["AER","GOJ",26,125,287],["AER","IJK",26,145,253],["ASF","VKO",26,110,278],["AYT","SVX",26,230,427],["BAX","KJA",26,70,160],["BUS","SVX",26,170,366],["CEK","DYU",26,160,359],["CEK","GOJ",26,100,205],["CEK","MSQ",26,165,337],["CEK","VKO",26,125,276],["DXB","MCX",26,165,344],["DXB","SVX",26,265,507],["DYR","SVX",26,390,513],["FRU","SVX",26,145,290],["GOJ","LED",26,85,197],["GOJ","MCX",26,130,253],["HTA","SVX",26,240,490],["HYD","SVO",26,385,523],["IST","MCX",26,130,288],["KJA","UUD",26,100,226],["KJA","VKO",26,240,457],["KRR","LED",26,145,349],["KUT","SVX",26,165,301],["LED","STW",26,150,304],["MRV","VKO",26,115,273],["SVO","UUS",26,450,549],["SVX","ULV",26,80,213],["SVX","UUS",26,365,488],["ALA","MRV",24,200,413],["BAX","VKO",24,215,412],["BQS","KJA",24,175,340],["CEK","IKT",24,205,354],["DEL","LED",24,345,513],["HAN","SVO",24,465,580],["HTA","KJA",24,120,262],["KJA","OVB",24,70,174],["KVX","SVX",24,75,196],["MCX","STW",24,65,160],["MRV","SSH",24,160,145],["MRV","VOG",24,65,133],["NJC","SVX",24,95,239],["NOJ","VKO",24,175,340],["NQZ","SVX",24,90,218],["NUX","SVX",24,115,236],["SCW","SVO",24,95,227],["SVX","TBS",24,160,355],["SVX","YKS",24,270,461],["UBN","VVO",24,155,324],["CEK","IST",22,210,325],["GOI","SVO",22,385,524],["GRV","MSQ",22,140,286],["GRV","SVO",22,130,290],["IKT","SVX",22,205,417],["KRR","VKO",22,110,257],["MJZ","VKO",22,300,348],["MRV","MSQ",22,125,124],["NSK","SVX",22,155,317],["PKC","SVX",22,390,525],["PVG","SVX",22,370,583],["SVO","URC",22,265,469],["UFA","VKO",22,105,273],["UUS","VKO",22,455,589],["VVO","YKS",22,170,325],["CCU","SVO",20,385,525],["DOH","SVO",20,265,508],["GDX","SVX",20,340,260],["GDZ","VKO",20,110,260],["HAV","MSQ",20,605,700],["HRG","SVO",20,245,452],["KRR","SVX",20,155,328],["PEK","SVX",20,305,528],["SVX","VRA",20,700,700],["AYT","CEK",18,230,462],["CEK","GYD",18,150,333],["CEK","NNM",18,125,292],["CEK","UUD",18,215,343],["HRB","SVO",18,400,571],["LED","OGZ",18,165,335],["MCX","UGC",18,100,236],["BHK","MRV",16,150,327],["BUS","CEK",16,165,363],["CEK","SCW",16,90,225],["DAC","SVO",16,385,527],["GRV","VKO",16,125,249],["HAV","SVO",16,630,672],["KHV","VKO",16,420,793],["MRV","SCO",16,70,179],["SVO","VVO",16,430,411],["ASF","SVO",14,115,279],["CEE","MCX",14,155,290],["CEK","HRG",14,280,484],["CEK","KJA",14,150,256],["DEL","SVO",14,310,516],["IKA","SVO",14,195,425],["KJA","MCX",14,250,404],["KUF","LED",14,120,294],["KVX","VKO",14,80,208],["MMK","SVX",14,155,318],["MRV","OVB",14,220,453],["NJC","VKO",14,175,393],["NUX","VKO",14,180,385],["OVB","VKO",14,205,439],["SVX","UUD",14,220,450],["TOF","VKO",14,215,442],["CEK","NQZ",12,80,200],["GRV","SVX",12,150,139],["KJA","SVX",12,150,256],["MRV","NSK",12,270,486],["MSQ","OGZ",12,140,286],["GYD","MRV",10,75,196],["KZN","MRV",10,120,288],["MRV","TJM",10,165,325],["MRV","UFA",10,125,286],["SVO","TLV",10,210,372],["DXB","MRV",8,185,386],["GRV","LED",8,165,350],["KZN","VKO",8,75,209],["MRV","SGC",8,205,343],["NOJ","SVX",8,100,253],["NYM","SVX",8,105,252],["ABA","KJA",6,50,109],["ASF","MCX",6,55,136],["BUS","MRV",6,50,51],["CEK","MRV",6,145,296],["CEK","SVX",6,40,88],["DME","SVO",6,35,62],["DME","VKO",6,35,61],["DYU","MRV",6,175,315],["MRV","OMS",6,185,404],["MRV","SKD",6,160,350],["MRV","TBS",6,50,134],["OGZ","VKO",6,125,285],["PEE","SVX",6,50,135],["SGC","SVO",6,165,374],["SVO","VKO",6,35,66],["SVX","TJM",6,45,96],["CEK","MJZ",2,220,416],["DME","MCX",2,130,276]]};
+const HUBS=['SVO','VKO','LED','SVX','AER','MRV','CEK','KJA','MCX','MSQ','VVO'];
+const BOOK_URL='../book/flights/';
+const CC={RU:'Russia',BY:'Belarus',KZ:'Kazakhstan',UZ:'Uzbekistan',TM:'Turkmenistan',KG:'Kyrgyzstan',TJ:'Tajikistan',AZ:'Azerbaijan',AM:'Armenia',GE:'Georgia',CN:'China',MN:'Mongolia',TR:'Türkiye',AE:'UAE',QA:'Qatar',IR:'Iran',IL:'Israel',EG:'Egypt',IN:'India',BD:'Bangladesh',VN:'Vietnam',CU:'Cuba'};
+const A=D.a, R=D.r;
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const name=c=>A[c][0], city=c=>A[c][0].replace(/^(Moscow|Beijing) .*/,'$1');
+const dur=m=>(m>=60?Math.floor(m/60)+'h ':'')+String(m%60).padStart(2,'0')+'m';
+function km(a,b){const r=x=>x*Math.PI/180,[la1,lo1,la2,lo2]=[A[a][2],A[a][3],A[b][2],A[b][3]].map(r);const h=Math.sin((la2-la1)/2)**2+Math.cos(la1)*Math.cos(la2)*Math.sin((lo2-lo1)/2)**2;return Math.round(12742*Math.asin(Math.sqrt(h)))}
+const adj={};R.forEach((r,i)=>{(adj[r[0]]=adj[r[0]]||[]).push(i);(adj[r[1]]=adj[r[1]]||[]).push(i)});
+const intl=r=>A[r[0]][1]!=='RU'||A[r[1]][1]!=='RU';
+
+// stats
+const countries=new Set(Object.values(A).map(a=>a[1])).size, weekly=R.reduce((s,r)=>s+r[2],0);
+function countUp(el,to){const t0=performance.now();(function f(t){const p=Math.min(1,(t-t0)/1000),e=1-Math.pow(1-p,3);el.textContent=Math.round(to*e).toLocaleString('en-GB');if(p<1)requestAnimationFrame(f)})(t0)}
+countUp(sD,Object.keys(A).length);countUp(sC,countries);countUp(sR,R.length);countUp(sW,weekly);
+
+// map: country shapes drawn locally, no tile server
+const map=L.map('map',{zoomControl:true,minZoom:2,maxZoom:7,worldCopyJump:false,zoomSnap:.25,preferCanvas:false});
+map.attributionControl.setPrefix('Map data: Natural Earth');
+map.createPane('land');map.getPane('land').style.zIndex=200;
+const HOME=L.latLngBounds([[30,22],[72,160]]);
+map.fitBounds(HOME);
+const SERVED=new Set(['Russia','Belarus','Kazakhstan','Uzbekistan','Turkmenistan','Kyrgyzstan','Tajikistan','Azerbaijan','Armenia','Georgia','China','Mongolia','Turkey','United Arab Emirates','Qatar','Iran','Israel','Egypt','India','Bangladesh','Vietnam','Cuba']);
+function fixAntimeridian(f){ // keep Russia/Chukotka in one piece east of 180°
+ const shift=rings=>rings.map(ring=>ring.map(([x,y])=>[x<0?x+360:x,y]));
+ const g=f.geometry;if(!g)return f;
+ if(f.properties.name==='Russia'){g.coordinates=g.type==='Polygon'?shift(g.coordinates):g.coordinates.map(shift)}
+ return f;
+}
+Promise.all([
+ import('https://cdn.jsdelivr.net/npm/topojson-client@3/+esm'),
+ fetch('https://cdn.jsdelivr.net/npm/world-atlas@2/countries-50m.json').then(r=>r.json())
+]).then(([tc,topo])=>{
+ const fc=tc.feature(topo,topo.objects.countries);
+ fc.features=fc.features.filter(f=>!['Antarctica','Fiji'].includes(f.properties.name)).map(fixAntimeridian);
+ L.geoJSON(fc,{pane:'land',interactive:false,smoothFactor:1.5,style:f=>({color:'#D4C3A8',weight:.6,fillColor:SERVED.has(f.properties.name)?'#EBDDC6':'#F8F2E8',fillOpacity:1})}).addTo(map);
+ loading.style.opacity=0;
+}).catch(()=>{loading.textContent='';});
+
+// curved route between two airports, always bowing toward the pole
+function arc(a,b){
+ const [la1,lo1]=[A[a][2],A[a][3]];let [la2,lo2]=[A[b][2],A[b][3]];
+ const dx=lo2-lo1,dy=la2-la1,d=Math.hypot(dx,dy);
+ let nx=-dy/d,ny=dx/d;if(nx<0){nx=-nx;ny=-ny} // normal pointing north (positive lat)
+ const k=Math.min(.22,.12+d/900)*d;
+ const cla=(la1+la2)/2+nx*k,clo=(lo1+lo2)/2+ny*k*.35;
+ const pts=[];for(let i=0;i<=32;i++){const t=i/32,u=1-t;pts.push([u*u*la1+2*u*t*cla+t*t*la2,u*u*lo1+2*u*t*clo+t*t*lo2])}
+ return pts;
+}
+const base=L.layerGroup().addTo(map), hi=L.layerGroup().addTo(map), dots=L.layerGroup().addTo(map);
+let filt='all';
+const baseLines=R.map(r=>L.polyline(arc(r[0],r[1]),{color:'#7A1A24',weight:.7,opacity:.18,interactive:false,className:'rt'}).addTo(base));
+function applyFilter(){baseLines.forEach((l,i)=>{const r=R[i];const show=filt==='all'||(filt==='intl')===intl(r);l.setStyle({opacity:show?(current?.05:.18):0})})}
+
+const markers={};
+Object.entries(A).forEach(([c,a])=>{
+ const hub=HUBS.includes(c);
+ const m=L.circleMarker([a[2],a[3]],{radius:hub?6.5:3.8,color:hub?'#F4EBDD':'#7A1A24',weight:hub?2:1.6,fillColor:hub?'#5B0E16':'#fff',fillOpacity:1,bubblingMouseEvents:false}).addTo(dots);
+ m.bindTooltip(`${esc(a[0])} <span style="opacity:.7">· ${c}</span>`,{className:'tip',direction:'top',offset:[0,-6]});
+ if(hub)m.bindTooltip(c,{className:'lbl',permanent:true,direction:'right',offset:[6,0]});
+ m.on('click',()=>select(c));
+ m.on('mouseover',()=>{if(current&&current!==c)hoverDest(c,true)});
+ m.on('mouseout',()=>{if(current&&current!==c)hoverDest(c,false)});
+ markers[c]=m;
+});
+// hub labels: re-bind normal tooltip after permanent label (Leaflet keeps one tooltip per layer)
+const LBL_OFF={VKO:[7,10],SVO:[7,-8],MRV:[7,-8],AER:[-34,0],MCX:[7,8],CEK:[7,8]};
+HUBS.forEach(c=>{const m=markers[c];m.unbindTooltip();m.bindTooltip(c,{className:'lbl',permanent:true,direction:'right',offset:LBL_OFF[c]||[7,0]})});
+function lblVis(){const z=map.getZoom();HUBS.forEach(c=>{const t=markers[c].getTooltip();if(!t)return;const crowded=['VKO','MRV','CEK','AER'].includes(c);const dim=current&&markers[c].options.opacity<1;t.setOpacity(crowded&&z<3.6?0:dim?.25:1)})}
+map.on('zoomend',lblVis);setTimeout(lblVis,0);
+
+let current=null,curLines={};
+function hoverDest(d,on){const l=curLines[d];if(!l)return;l.setStyle({weight:on?4:l.options._w,opacity:on?1:.85});if(on)l.bringToFront();const li=panel.querySelector(`li[data-c="${d}"]`);if(li){li.classList.toggle('hov',on);if(on)li.scrollIntoView({block:'nearest',behavior:'smooth'})}}
+function select(c,fly=true){
+ if(!A[c])return; current=c; hi.clearLayers(); curLines={};
+ reset.classList.add('on');
+ document.querySelectorAll('.chip').forEach(x=>x.classList.toggle('on',x.dataset.c===c));
+ applyFilter();
+ let list=adj[c].map(i=>R[i]).filter(r=>filt==='all'||(filt==='intl')===intl(r)).map(r=>({d:r[0]===c?r[1]:r[0],w:r[2],b:r[3],p:r[4]})).sort((x,y)=>y.w-x.w);
+ const pts=[[A[c][2],A[c][3]]];
+ list.forEach(x=>{
+  const w=Math.min(3.4,1.1+x.w/55);
+  const pl=L.polyline(arc(c,x.d),{color:'#5B0E16',weight:w,opacity:0,className:'rt',_w:w}).addTo(hi);
+  pl.bindTooltip(`${esc(city(c))} → ${esc(city(x.d))}<br><span style="opacity:.8">${dur(x.b)} · ${x.w}/wk · from $${x.p}</span>`,{className:'tip',sticky:true});
+  pl.on('mouseover',()=>hoverDest(x.d,true));pl.on('mouseout',()=>hoverDest(x.d,false));
+  curLines[x.d]=pl;pts.push([A[x.d][2],A[x.d][3]]);
+ });
+ // fade routes in, staggered (solid lines, no dashes)
+ list.forEach((x,i)=>setTimeout(()=>{const l=curLines[x.d];if(l&&current===c)l.setStyle({opacity:.85})},Math.min(i*14,500)));
+ const keep=new Set([c,...list.map(x=>x.d)]);
+ Object.entries(markers).forEach(([k,m])=>{const on=keep.has(k);m.setStyle({opacity:on?1:.22,fillOpacity:on?1:.22,radius:k===c?9:(HUBS.includes(k)?6.5:3.8)});if(on)m.bringToFront()});
+ lblVis();if(fly)map.flyToBounds(L.latLngBounds(pts).pad(.12),{duration:.8,maxZoom:5});
+ const a=A[c],hub=HUBS.includes(c),tw=list.reduce((s,x)=>s+x.w,0);
+ panel.innerHTML=`<div class="sel"><div class="selhead"><div><div class="code">${c} · ${esc(CC[a[1]]||a[1])}</div><h2>${esc(a[0])}${hub?'<span class="badge">Hub</span>':''}</h2></div><button class="x" id="cl" title="Show all routes">×</button></div>
+ <div class="meta">${list.length} nonstop destination${list.length!==1?'s':''} · ${tw.toLocaleString('en-GB')} flights a week${filt!=='all'?` · ${filt==='dom'?'Russia only':'international only'}`:''}</div></div>
+ <a class="book" href="${BOOK_URL}" target="_top">Book flights from ${esc(city(c))}</a>
+ <ul class="list">${list.map(x=>`<li data-c="${x.d}"><div class="dest">${esc(name(x.d))}<small>${x.d}</small></div><div class="price"><small>from</small>$${x.p}</div><div class="sub">${dur(x.b)} · ${km(c,x.d).toLocaleString('en-GB')} km · ${x.w} flights a week</div><div></div></li>`).join('')||'<li style="cursor:default"><div class="sub">No routes for this filter.</div></li>'}</ul>`;
+ panel.scrollTop=0;
+ cl.onclick=resetAll;
+ panel.querySelectorAll('li[data-c]').forEach(li=>{
+  li.onclick=()=>select(li.dataset.c);
+  li.onmouseenter=()=>{hoverDest(li.dataset.c,true);markers[li.dataset.c].openTooltip()};
+  li.onmouseleave=()=>{hoverDest(li.dataset.c,false);markers[li.dataset.c].closeTooltip()};
+ });
+}
+function resetAll(){current=null;hi.clearLayers();curLines={};reset.classList.remove('on');document.querySelectorAll('.chip').forEach(x=>x.classList.remove('on'));
+ Object.entries(markers).forEach(([k,m])=>m.setStyle({opacity:1,fillOpacity:1,radius:HUBS.includes(k)?6.5:3.8}));applyFilter();lblVis();intro();map.flyToBounds(HOME,{duration:.8})}
+function intro(){
+ const busiest=[...R].sort((a,b)=>b[2]-a[2]).slice(0,5);
+ panel.innerHTML=`<div class="intro">Советские (Sovietskyie) connects <em>${Object.keys(A).length} destinations</em> in ${countries} countries from ${HUBS.length} hubs.<br><br>Click an airport, pick a hub or search for a city to see every nonstop route, with flight times and starting fares. Hover a route for details.
+ <div class="top5"><h4>Busiest routes</h4>${busiest.map(r=>`<div data-c="${r[0]}"><span>${esc(city(r[0]))} <small style="color:var(--mute);letter-spacing:.08em">${r[0]}</small> – ${esc(city(r[1]))} <small style="color:var(--mute);letter-spacing:.08em">${r[1]}</small></span><span style="color:var(--mute)">${r[2]}/wk</span></div>`).join('')}</div></div>`;
+ panel.querySelectorAll('.top5 div').forEach(d=>d.onclick=()=>select(d.dataset.c));
+}
+intro();
+reset.onclick=resetAll;
+map.on('click',()=>{if(current)resetAll()});
+addEventListener('keydown',e=>{if(e.key==='Escape'&&current&&document.activeElement!==q)resetAll()});
+
+// hubs, filters
+hubs.innerHTML=HUBS.map(c=>`<button class="chip" data-c="${c}" title="${esc(name(c))}">${c}</button>`).join('');
+hubs.querySelectorAll('.chip').forEach(b=>b.onclick=()=>current===b.dataset.c?resetAll():select(b.dataset.c));
+filters.querySelectorAll('button').forEach(b=>b.onclick=()=>{filt=b.dataset.f;filters.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));if(current)select(current,false);else applyFilter()});
+
+// search with suggestions
+const all=Object.keys(A).sort((a,b)=>A[a][0].localeCompare(A[b][0]));let si=0,sres=[];
+function drawSugg(){const v=q.value.trim().toLowerCase();if(!v){sugg.classList.remove('open');return}
+ sres=all.filter(c=>c.toLowerCase().startsWith(v)||A[c][0].toLowerCase().includes(v)||(CC[A[c][1]]||'').toLowerCase().startsWith(v)).slice(0,8);si=0;
+ sugg.innerHTML=sres.length?sres.map((c,i)=>`<div data-c="${c}" class="${i===si?'on':''}"><span>${esc(A[c][0])}</span><small>${c}</small></div>`).join(''):'<div style="cursor:default;color:var(--mute)">No Sovietskyie airport found</div>';
+ sugg.classList.add('open');sugg.querySelectorAll('[data-c]').forEach(d=>d.onmousedown=e=>{e.preventDefault();pick(d.dataset.c)})}
+function pick(c){select(c);q.value='';sugg.classList.remove('open');q.blur()}
+q.addEventListener('input',drawSugg);
+q.addEventListener('keydown',e=>{if(!sres.length)return;if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();si=(si+(e.key==='ArrowDown'?1:-1)+sres.length)%sres.length;sugg.querySelectorAll('[data-c]').forEach((d,i)=>d.classList.toggle('on',i===si))}else if(e.key==='Enter'){pick(sres[si])}else if(e.key==='Escape'){sugg.classList.remove('open')}});
+q.addEventListener('blur',()=>setTimeout(()=>sugg.classList.remove('open'),150));
+</script>
+</body>
+</html>

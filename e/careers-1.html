@@ -1,0 +1,108 @@
+<!DOCTYPE html><meta name="robots" content="noindex, nofollow">
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
+<title>Careers · Советские</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap');
+:root{--bg:#F4EBDD;--paper:#FBF6EE;--ink:#2A1A17;--muted:#6B5A52;--red:#5B0E16;--red2:#7A1C24;--rule:#D8C7B0;--gold:#9C7A3C}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.65 Lora,Georgia,'Times New Roman',serif}
+a{color:var(--red);text-underline-offset:3px;text-decoration-thickness:1px}
+a:hover{color:var(--red2);text-decoration-thickness:2px}
+:focus-visible{outline:2px solid var(--red);outline-offset:3px;border-radius:2px}
+img{max-width:100%;display:block}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+.narrow{max-width:720px;margin:0 auto;padding:0 24px}
+.eyebrow{font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--red);font-weight:600;margin:0 0 10px}
+h1,h2,h3{font-weight:500;line-height:1.2;color:var(--ink);margin:0 0 .5em}
+h1{font-size:clamp(30px,4.4vw,46px);letter-spacing:-.005em}
+h2{font-size:clamp(24px,3vw,32px)}
+h3{font-size:20px}
+.lede{font-size:clamp(18px,2vw,21px);color:var(--muted);font-style:italic;max-width:640px}
+.rule{border:0;border-top:3px double var(--rule);margin:40px 0}
+.masthead{padding:44px 0 26px;border-bottom:3px double var(--rule);margin-bottom:34px}
+.btn{display:inline-block;font:600 14px/1 Lora,Georgia,serif;letter-spacing:.06em;padding:13px 20px;border:1px solid var(--red);color:var(--red);background:transparent;text-decoration:none;cursor:pointer;border-radius:1px}
+.btn:hover{background:var(--red);color:var(--bg)}
+.btn.solid{background:var(--red);color:var(--bg)}
+.btn.solid:hover{background:var(--red2)}
+button{font-family:inherit}
+small,.small{font-size:14px;color:var(--muted)}
+figure{margin:0}
+figcaption{font-size:14px;line-height:1.5;color:var(--muted);margin-top:8px;font-style:italic}
+figcaption .credit{font-style:normal;font-size:12px;display:block;margin-top:2px}
+.photo{overflow:hidden;background:#E8DCCB}
+.photo img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s cubic-bezier(.2,.6,.2,1)}
+.photo:hover img{transform:scale(1.025)}
+[data-reveal]{opacity:0;transform:translateY(14px);transition:opacity .8s ease,transform .8s ease}
+[data-reveal].in{opacity:1;transform:none}
+.sitefoot{margin-top:64px;padding:26px 0 34px;border-top:3px double var(--rule);font-size:13px;line-height:1.9;color:var(--muted)}
+.sitefoot nav{display:flex;flex-wrap:wrap;gap:2px 18px}
+.sitefoot a{color:var(--muted);text-decoration:none}
+.sitefoot a:hover,.sitefoot a:focus-visible{color:var(--red);text-decoration:underline}
+.sitefoot a[aria-current]{color:var(--red)}
+.sitefoot p{margin:12px 0 0;font-size:12px}
+.crumbs{font-size:13px;color:var(--muted);padding:14px 0 0;margin:0}.crumbs a{color:var(--muted);text-decoration:none}.crumbs a:hover{color:var(--red);text-decoration:underline}.crumbs span{margin:0 6px;color:var(--rule)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}[data-reveal]{opacity:1;transform:none}}
+@media (max-width:600px){body{font-size:16px}.wrap,.narrow{padding:0 18px}.masthead{padding:30px 0 20px}}
+
+.intro{display:grid;grid-template-columns:1.2fr 1fr;gap:34px;align-items:center}
+.intro .photo{aspect-ratio:4/3}
+.tools{display:flex;flex-wrap:wrap;gap:10px;margin:34px 0 16px;align-items:center}
+.tools select,.tools input{font:15px Lora,Georgia,serif;padding:9px 10px;border:1px solid #C9B79E;background:#fff;color:var(--ink)}
+.tools label{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.job{border-top:1px solid var(--rule)}
+.job:last-child{border-bottom:1px solid var(--rule)}
+.job summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:1fr auto;gap:4px 20px;padding:18px 4px}
+.job summary::-webkit-details-marker{display:none}
+.job summary h3{margin:0;font-size:19px}
+.job .meta{font-size:14px;color:var(--muted);grid-column:1}
+.job .when{grid-row:1/3;grid-column:2;align-self:center;font-size:13px;color:var(--muted);text-align:right}
+.job summary:hover h3{color:var(--red)}
+.job[open] summary h3{color:var(--red)}
+.job .inner{padding:0 4px 22px;max-width:680px}
+.job .inner p{margin:0 0 10px}
+.benefits{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px 30px;margin:18px 0 0;padding:0;list-style:none}
+.benefits li{border-left:2px solid var(--red);padding-left:14px;font-size:15px}
+.benefits b{display:block;font-weight:600}
+@media (max-width:760px){.intro{grid-template-columns:1fr}.job summary{grid-template-columns:1fr}.job .when{grid-row:auto;grid-column:1;text-align:left}}
+</style></head>
+<body>
+<nav aria-label="Breadcrumb" class="wrap"><p class="crumbs"><a href="../" target="_top">Home</a><span>/</span><span aria-current="page" style="color:var(--ink);margin:0">Careers</span> <span>&middot;</span> <a href="../company/sitemap/" target="_top">All pages</a></p></nav>
+<main id="main"><div class="wrap">
+<header class="masthead"><div class="intro"><div data-reveal><p class="eyebrow">Careers</p><h1>Come and work for the people's airline</h1>
+<p class="lede">Pilots, cabin crew, engineers, planners and the people who keep the airports moving. We train most of our staff ourselves, and plenty of our captains started at the check-in desk.</p></div>
+<figure data-reveal><div class="photo"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Aeroflot_Ilyushin_Il-14_at_Arlanda%2C_November_1970.jpg?width=1200" alt="An Ilyushin Il-14 on the ramp at Arlanda with ground crew beside it" loading="lazy"></div><figcaption>Ground crew with an Il-14 at Stockholm Arlanda, November 1970.<span class="credit">Photo: <a href="https://commons.wikimedia.org/wiki/File:Aeroflot_Ilyushin_Il-14_at_Arlanda%2C_November_1970.jpg" target="_blank" rel="noopener">Lars Söderström, CC BY-SA 3.0</a>, via Wikimedia Commons</span></figcaption></figure></div></header>
+<section data-reveal><h2>What we offer</h2><ul class="benefits">
+<li><b>Staff travel</b>Standby travel on the whole network for you and your family from your first month.</li>
+<li><b>Paid training</b>Every course, type rating and licence we ask you to hold is paid for by us.</li>
+<li><b>Housing help</b>A relocation allowance for anyone moving to a new base, and staff flats in Sochi and Vladivostok.</li>
+<li><b>A long career</b>Many of our people stay for thirty years. We would like you to be one of them.</li></ul></section>
+<hr class="rule">
+<section aria-labelledby="open"><h2 id="open">Open positions</h2><p class="small">This list is updated every week.</p>
+<div class="tools"><label for="dept">Department</label><select id="dept"><option value="">All</option></select><label for="base">Base</label><select id="base"><option value="">All</option></select><span class="small" id="n" aria-live="polite"></span></div>
+<div id="jobs"><p class="small">Loading positions…</p></div></section>
+<p class="small" style="margin-top:28px">Sovietskyie is a fictional airline. Applications sent through this page are not real job applications.</p>
+</div></main>
+<footer class="sitefoot"><div class="wrap"><nav aria-label="All pages"><a href="../" target="_top">Home</a><a href="../book/flights/" target="_top">Flights</a><a href="../book/route-map/" target="_top">Route Map</a><a href="../information/fleet/" target="_top">Fleet</a><a href="../book/hotels/" target="_top">Hotels</a><a href="../" target="_top">Newsroom</a><a href="../red-star-loyalty-programme/" target="_top">Red Star Loyalty</a><a href="../red-star-loyalty-programme/silver/" target="_top">Silver Star</a><a href="../red-star-loyalty-programme/gold/" target="_top">Gold Star</a><a href="../red-star-loyalty-programme/red-star-premier/" target="_top">Red Star Premier</a><a href="../red-star-loyalty-programme/my-account/" target="_top">My Account</a><a href="../company/about/" target="_top">About</a><a href="../company/careers/" target="_top" aria-current="page">Careers</a><a href="../company/worldport/" target="_top">WorldPort</a><a href="../company/echo-united-alliances/" target="_top">Echo United Alliances</a><a href="../red-star-loyalty-programme/my-account/timetable/" target="_top">Timetable (members)</a><a href="../red-star-loyalty-programme/my-account/investments/" target="_top">Investors (members)</a><a href="../company/sitemap/" target="_top">Sitemap</a></nav><p>&copy; 2026 Советские (Sovietskyie) &middot; 10 Ulitsa Arbat, Moscow. A fictional airline of Echo United Alliances.</p></div></footer>
+<script>
+(function(){var els=document.querySelectorAll('[data-reveal]');
+if(!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion: reduce)').matches){els.forEach(function(e){e.classList.add('in')});return}
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{rootMargin:'0px 0px -8% 0px'});
+els.forEach(function(e){io.observe(e)});
+setTimeout(function(){els.forEach(function(e){e.classList.add('in')})},2500);})();
+var FALLBACK=[{"title": "First Officer, Airbus A320 family", "department": "Flight Operations", "base": "Moscow Sheremetyevo", "contract": "Full time", "summary": "Fly the A320, A320neo and A321 on domestic and regional routes from Moscow. Type rating training is paid for candidates who hold a current ATPL theory pass.", "requirements": "ATPL or frozen ATPL; 1,500 hours total; Class 1 medical; English at ICAO level 4 or above", "closes_on": "2027-01-31"}, {"title": "Captain, Boeing 777", "department": "Flight Operations", "base": "Moscow Sheremetyevo", "contract": "Full time", "summary": "Command long-haul flights to Havana, Delhi and the Far East. Direct-entry captains join a two-week induction course before line training.", "requirements": "ATPL; 1,000 hours in command on widebody aircraft; current 777 type rating preferred", "closes_on": "2027-02-15"}, {"title": "Cabin Crew", "department": "In-flight Service", "base": "Saint Petersburg Pulkovo", "contract": "Full time", "summary": "Look after passengers in every cabin from People's to First Soviet. Our seven-week course covers safety, first aid and service, and is paid from day one.", "requirements": "Aged 18 or over; Russian and conversational English; able to swim 25 metres", "closes_on": "2027-01-20"}, {"title": "Licensed Aircraft Engineer, B1 (SSJ100)", "department": "Engineering", "base": "Sochi", "contract": "Full time", "summary": "Line maintenance on the Superjet fleet at our Sochi base, working night shifts with a team of twelve.", "requirements": "Part-66 B1 licence or equivalent; SSJ100 type course an advantage", "closes_on": "2027-02-28"}, {"title": "Airport Duty Manager", "department": "Ground Operations", "base": "Yekaterinburg Koltsovo", "contract": "Full time", "summary": "Run the day of operation at one of our busiest hubs: turnarounds, disruption, and the passengers caught up in it.", "requirements": "Three years in airport or airline operations; calm under pressure", "closes_on": "2027-01-25"}, {"title": "Network Planning Analyst", "department": "Commercial", "base": "Moscow head office", "contract": "Full time", "summary": "Help decide where we fly next. You will build route cases from booking data and work with the fleet team on aircraft allocation.", "requirements": "Strong spreadsheet and SQL skills; interest in aviation", "closes_on": "2027-02-10"}, {"title": "Red Star Customer Service Agent", "department": "Customer Service", "base": "Minsk (hybrid)", "contract": "Part time", "summary": "Answer Red Star members by phone and email, from lost miles to upgrade requests.", "requirements": "Russian and English; Belarusian an advantage", "closes_on": "2027-01-31"}, {"title": "Summer Ground Handling Agent", "department": "Ground Operations", "base": "Mineralnye Vody", "contract": "Seasonal", "summary": "Check-in, boarding and ramp work for the summer peak, May to September. Free staff travel on standby during your contract.", "requirements": "Aged 18 or over; driving licence for ramp roles", "closes_on": "2027-03-31"}];var SB="https://abawrmkmrtztulzgamab.supabase.co",KEY="sb_publishable_mLMzsPoUlXzOtIyIqZR_NA_TZSqAU0C";
+async function sb(path){var r=await fetch(SB+'/rest/v1/'+path,{headers:{apikey:KEY,Authorization:'Bearer '+KEY}});if(!r.ok)throw new Error(r.status);return r.json()}
+function esc(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function fdate(d){try{return new Date(d+'T12:00:00').toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'})}catch(e){return d}}
+
+var JOBS=[];
+function render(){var d=document.getElementById('dept').value,b=document.getElementById('base').value;
+ var list=JOBS.filter(function(j){return (!d||j.department===d)&&(!b||j.base===b)});
+ document.getElementById('n').textContent=list.length+(list.length===1?' open position':' open positions');
+ document.getElementById('jobs').innerHTML=list.map(function(j,i){return '<details class="job"><summary><h3>'+esc(j.title)+'</h3><span class="meta">'+esc(j.department)+' &middot; '+esc(j.base)+' &middot; '+esc(j.contract)+'</span><span class="when">'+(j.closes_on?'Closes '+fdate(j.closes_on):'Open until filled')+'</span></summary><div class="inner"><p>'+esc(j.summary)+'</p>'+(j.requirements?'<p><b>You will need:</b> '+esc(j.requirements)+'</p>':'')+'<p><a class="btn" href="mailto:careers@sovietskyie.example?subject='+encodeURIComponent('Application: '+j.title+' ('+j.base+')')+'">Apply by email</a></p></div></details>'}).join('')||'<p class="small">No openings match. Try another department or base.</p>'}
+function fill(id,key){var s=document.getElementById(id);var v=[...new Set(JOBS.map(function(j){return j[key]}))].sort();s.innerHTML='<option value="">All</option>'+v.map(function(x){return '<option>'+esc(x)+'</option>'}).join('')}
+(async function(){try{JOBS=await sb('careers?select=*&active=eq.true&order=closes_on.asc');if(!JOBS.length)throw 0}catch(e){JOBS=FALLBACK}
+ fill('dept','department');fill('base','base');render();document.getElementById('dept').onchange=render;document.getElementById('base').onchange=render})();
+</script>
+</body></html>

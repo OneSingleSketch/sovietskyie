@@ -1,0 +1,187 @@
+<!DOCTYPE html><meta name="robots" content="noindex, nofollow">
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
+<title>Hotels · Советские</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap');
+:root{--bg:#F4EBDD;--paper:#FBF6EE;--ink:#2A1A17;--muted:#6B5A52;--red:#5B0E16;--red2:#7A1C24;--rule:#D8C7B0;--gold:#9C7A3C}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.65 Lora,Georgia,'Times New Roman',serif}
+a{color:var(--red);text-underline-offset:3px;text-decoration-thickness:1px}
+a:hover{color:var(--red2);text-decoration-thickness:2px}
+:focus-visible{outline:2px solid var(--red);outline-offset:3px;border-radius:2px}
+img{max-width:100%;display:block}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+.narrow{max-width:720px;margin:0 auto;padding:0 24px}
+.eyebrow{font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--red);font-weight:600;margin:0 0 10px}
+h1,h2,h3{font-weight:500;line-height:1.2;color:var(--ink);margin:0 0 .5em}
+h1{font-size:clamp(30px,4.4vw,46px);letter-spacing:-.005em}
+h2{font-size:clamp(24px,3vw,32px)}
+h3{font-size:20px}
+.lede{font-size:clamp(18px,2vw,21px);color:var(--muted);font-style:italic;max-width:640px}
+.rule{border:0;border-top:3px double var(--rule);margin:40px 0}
+.masthead{padding:44px 0 26px;border-bottom:3px double var(--rule);margin-bottom:34px}
+.btn{display:inline-block;font:600 14px/1 Lora,Georgia,serif;letter-spacing:.06em;padding:13px 20px;border:1px solid var(--red);color:var(--red);background:transparent;text-decoration:none;cursor:pointer;border-radius:1px}
+.btn:hover{background:var(--red);color:var(--bg)}
+.btn.solid{background:var(--red);color:var(--bg)}
+.btn.solid:hover{background:var(--red2)}
+button{font-family:inherit}
+small,.small{font-size:14px;color:var(--muted)}
+figure{margin:0}
+figcaption{font-size:14px;line-height:1.5;color:var(--muted);margin-top:8px;font-style:italic}
+figcaption .credit{font-style:normal;font-size:12px;display:block;margin-top:2px}
+.photo{overflow:hidden;background:#E8DCCB}
+.photo img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s cubic-bezier(.2,.6,.2,1)}
+.photo:hover img{transform:scale(1.025)}
+[data-reveal]{opacity:0;transform:translateY(14px);transition:opacity .8s ease,transform .8s ease}
+[data-reveal].in{opacity:1;transform:none}
+.sitefoot{margin-top:64px;padding:26px 0 34px;border-top:3px double var(--rule);font-size:13px;line-height:1.9;color:var(--muted)}
+.sitefoot nav{display:flex;flex-wrap:wrap;gap:2px 18px}
+.sitefoot a{color:var(--muted);text-decoration:none}
+.sitefoot a:hover,.sitefoot a:focus-visible{color:var(--red);text-decoration:underline}
+.sitefoot a[aria-current]{color:var(--red)}
+.sitefoot p{margin:12px 0 0;font-size:12px}
+.crumbs{font-size:13px;color:var(--muted);padding:14px 0 0;margin:0}.crumbs a{color:var(--muted);text-decoration:none}.crumbs a:hover{color:var(--red);text-decoration:underline}.crumbs span{margin:0 6px;color:var(--rule)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}[data-reveal]{opacity:1;transform:none}}
+@media (max-width:600px){body{font-size:16px}.wrap,.narrow{padding:0 18px}.masthead{padding:30px 0 20px}}
+
+.steps{display:flex;flex-wrap:wrap;gap:0;margin:0 0 26px;padding:0;list-style:none;font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);border-bottom:1px solid var(--rule)}
+.steps li{padding:10px 14px 10px 0;margin-right:10px;border-bottom:2px solid transparent;margin-bottom:-1px}
+.steps li[aria-current]{color:var(--red);border-color:var(--red)}
+.form{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+.form .wide{grid-column:span 2}
+.form label{display:block;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);margin-bottom:5px}
+.form input,.form select{width:100%;font:16px Lora,Georgia,serif;padding:10px;border:1px solid #C9B79E;background:#fff;color:var(--ink);border-radius:1px}
+fieldset{border:0;padding:0;margin:22px 0 0}
+legend{font-size:18px;margin-bottom:10px}
+.radio{display:flex;flex-direction:column;gap:8px}
+.radio label{display:flex;gap:10px;align-items:flex-start;padding:12px 14px;border:1px solid var(--rule);background:var(--paper);cursor:pointer;font-size:15px}
+.radio input{margin-top:5px;accent-color:var(--red)}
+.radio label:has(input:checked){border-color:var(--red)}
+.fnote{font-size:14px;margin-top:8px;min-height:22px}
+.fnote.ok{color:#2F6B3D}.fnote.bad{color:#9B2C2C}
+.hotels{margin-top:10px;border-top:1px solid var(--rule)}
+.hotel{display:grid;grid-template-columns:1fr auto;gap:6px 20px;padding:18px 4px;border-bottom:1px solid var(--rule);align-items:center}
+.hotel h3{margin:0;font-size:19px}
+.hotel .st{color:var(--gold);letter-spacing:2px;font-size:13px}
+.hotel p{margin:0;font-size:14px;color:var(--muted)}
+.price{text-align:right;font-variant-numeric:tabular-nums}
+.price s{color:var(--muted);font-size:14px}
+.price b{display:block;font-size:22px;font-weight:500;color:var(--ink)}
+.price small{display:block}
+.summary{background:var(--paper);border:1px solid var(--rule);padding:22px 24px;max-width:640px}
+.summary dl{display:grid;grid-template-columns:auto 1fr;gap:8px 18px;margin:0}
+.summary dt{color:var(--muted)}
+.summary dd{margin:0}
+.summary .total{font-size:24px}
+.rules{counter-reset:r;list-style:none;padding:0;margin:0;columns:2;column-gap:36px;font-size:15px}
+.rules li{counter-increment:r;break-inside:avoid;padding:8px 0 8px 34px;position:relative;border-bottom:1px dotted var(--rule)}
+.rules li:before{content:counter(r,upper-roman)".";position:absolute;left:0;color:var(--red);font-size:13px;top:10px}
+.offer{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border:1px solid var(--rule);margin:26px 0}
+.offer div{padding:16px 18px;border-right:1px solid var(--rule)}
+.offer div:last-child{border-right:0}
+.offer b{display:block;font-size:20px;font-weight:500;color:var(--red)}
+.offer span{font-size:14px;color:var(--muted)}
+.err{color:#9B2C2C;font-size:14px;margin-top:10px}
+[hidden]{display:none!important}
+@media (max-width:760px){.form{grid-template-columns:1fr 1fr}.form .wide{grid-column:1/-1}.rules{columns:1}.offer{grid-template-columns:1fr}.offer div{border-right:0;border-bottom:1px solid var(--rule)}}
+</style></head>
+<body>
+<nav aria-label="Breadcrumb" class="wrap"><p class="crumbs"><a href="../" target="_top">Home</a><span>/</span><span aria-current="page" style="color:var(--ink);margin:0">Hotels</span> <span>&middot;</span> <a href="../company/sitemap/" target="_top">All pages</a></p></nav>
+<main id="main"><div class="wrap">
+<header class="masthead" data-reveal><p class="eyebrow">Hotels</p><h1>A room at the other end</h1>
+<p class="lede">Book a hotel in any city we fly to. Fly long-haul with us and the room is on us.</p>
+<div class="offer"><div><b>Free</b><span>with a long-haul flight (over 6 hours). Optional.</span></div><div><b>30% off</b><span>with a short or medium-haul flight</span></div><div><b>Full rate</b><span>without a Sovietskyie flight</span></div></div></header>
+<ol class="steps"><li aria-current="step">1. Stay</li><li>2. Hotel</li><li>3. Review</li><li>4. Confirmed</li></ol>
+
+<section id="s1" aria-labelledby="h1x"><h2 id="h1x">Where are you staying?</h2>
+<div class="form"><div class="wide"><label for="city">City</label><select id="city"></select></div>
+<div><label for="in">Check-in</label><input type="date" id="in"></div><div><label for="out">Check-out</label><input type="date" id="out"></div>
+<div><label for="g">Guests</label><select id="g"><option>1 adult</option><option selected>2 adults</option><option>2 adults, 1 child</option><option>2 adults, 2 children</option><option>3 adults</option></select></div></div>
+<fieldset><legend>Are you flying with us?</legend><div class="radio">
+<label><input type="radio" name="fl" value="yes" checked> <span>Yes, I have a Sovietskyie flight to or from this city</span></label>
+<label><input type="radio" name="fl" value="no"> <span>No flight</span></label></div>
+<div class="form" style="margin-top:12px"><div class="wide"><label for="fnum">Flight number</label><input id="fnum" placeholder="SU 1560" autocomplete="off"></div></div>
+<p class="fnote" id="fnote" aria-live="polite">Enter your SU flight number, for example SU 1560.</p></fieldset>
+<p><button class="btn solid" id="go" type="button">Show hotels</button></p><p class="err" id="e1" role="alert"></p></section>
+
+<section id="s2" hidden aria-labelledby="h2x"><h2 id="h2x">Hotels in <span id="hcity"></span></h2><p class="small">Prices are for the whole stay of <span id="hn"></span>, taxes included.</p>
+<div class="hotels" id="list"></div><p style="margin-top:18px"><button class="btn" id="back1" type="button">&larr; Change your stay</button></p></section>
+
+<section id="s3" hidden aria-labelledby="h3x"><h2 id="h3x">Check and confirm</h2>
+<div class="summary"><dl id="sum"></dl></div>
+<div class="form" style="max-width:640px;margin-top:20px"><div class="wide"><label for="name">Lead guest (as on passport)</label><input id="name" autocomplete="name"></div><div class="wide"><label for="mail">Email</label><input id="mail" type="email" autocomplete="email"></div></div>
+<p style="margin-top:18px"><label style="display:flex;gap:10px;align-items:flex-start;font-size:15px"><input type="checkbox" id="agree" style="margin-top:6px;accent-color:#5B0E16"> I have read the hotel rules below and agree to follow them.</label></p>
+<p><button class="btn solid" id="confirm" type="button">Confirm booking</button> &nbsp; <button class="btn" id="back2" type="button">&larr; Back</button></p><p class="err" id="e3" role="alert"></p></section>
+
+<section id="s4" hidden aria-labelledby="h4x"><h2 id="h4x">Booking confirmed</h2><p class="eyebrow">Reference <span id="ref"></span></p><p id="done"></p>
+<p><button class="btn" id="print" type="button">Print confirmation</button> &nbsp; <button class="btn" id="again" type="button">Book another stay</button></p></section>
+
+<hr class="rule">
+<section data-reveal aria-labelledby="rules"><h2 id="rules">Hotel rules</h2><p class="small">These apply to every stay booked through Sovietskyie.</p>
+<ol class="rules">
+<li>The free hotel is for long-haul flights only (scheduled block time of 6 hours or more) and covers up to 3 nights at the destination or origin city of that flight.</li>
+<li>The 30% discount applies to short-haul (under 3 hours) and medium-haul (3 to 6 hours) flights, for up to 7 nights.</li>
+<li>Bookings without a Sovietskyie flight are charged the full rate. Stays are limited to 14 nights.</li>
+<li>The flight must be to or from the hotel's city, and the stay must start within 24 hours of arrival or end within 24 hours of departure.</li>
+<li>The lead guest must be on the flight booking and show the same passport at check-in.</li>
+<li>Check-in is from 14:00 and check-out by 12:00. Early arrival is at the hotel's discretion.</li>
+<li>Free and discounted rooms cannot be exchanged for cash, miles or a different city.</li>
+<li>Cancel free of charge up to 24 hours before check-in. Later cancellations and no-shows are charged one night at the full rate.</li>
+<li>Smoking is not allowed in any room. Hotels may charge a cleaning fee if this rule is broken.</li>
+<li>Pets are only allowed where the hotel says so, and must be declared when booking.</li>
+<li>Guests are responsible for any damage and for local tourist taxes not included in the price.</li>
+<li>If your flight is cancelled by Sovietskyie, your hotel booking is moved or refunded in full.</li>
+</ol></section>
+<p class="small" style="margin-top:22px">Hotels and prices on this page are fictional. No payment is taken and no real reservation is made.</p>
+</div></main>
+<footer class="sitefoot"><div class="wrap"><nav aria-label="All pages"><a href="../" target="_top">Home</a><a href="../book/flights/" target="_top">Flights</a><a href="../book/route-map/" target="_top">Route Map</a><a href="../information/fleet/" target="_top">Fleet</a><a href="../book/hotels/" target="_top" aria-current="page">Hotels</a><a href="../" target="_top">Newsroom</a><a href="../red-star-loyalty-programme/" target="_top">Red Star Loyalty</a><a href="../red-star-loyalty-programme/silver/" target="_top">Silver Star</a><a href="../red-star-loyalty-programme/gold/" target="_top">Gold Star</a><a href="../red-star-loyalty-programme/red-star-premier/" target="_top">Red Star Premier</a><a href="../red-star-loyalty-programme/my-account/" target="_top">My Account</a><a href="../company/about/" target="_top">About</a><a href="../company/careers/" target="_top">Careers</a><a href="../company/worldport/" target="_top">WorldPort</a><a href="../company/echo-united-alliances/" target="_top">Echo United Alliances</a><a href="../red-star-loyalty-programme/my-account/timetable/" target="_top">Timetable (members)</a><a href="../red-star-loyalty-programme/my-account/investments/" target="_top">Investors (members)</a><a href="../company/sitemap/" target="_top">Sitemap</a></nav><p>&copy; 2026 Советские (Sovietskyie) &middot; 10 Ulitsa Arbat, Moscow. A fictional airline of Echo United Alliances.</p></div></footer>
+<script>
+(function(){var els=document.querySelectorAll('[data-reveal]');
+if(!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion: reduce)').matches){els.forEach(function(e){e.classList.add('in')});return}
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{rootMargin:'0px 0px -8% 0px'});
+els.forEach(function(e){io.observe(e)});
+setTimeout(function(){els.forEach(function(e){e.classList.add('in')})},2500);})();
+var TT="https://ehthjudmsptplumafglo.supabase.co/storage/v1/object/public/schedule/airlines/268ed399-5837-4c3a-b91e-effea1adbff9/timetable.json";var CITY={"ABA": "Abakan", "AER": "Sochi", "AKX": "Aktobe", "ALA": "Almaty", "ARH": "Arkhangelsk", "ASB": "Ashgabat", "ASF": "Astrakhan", "AYT": "Antalya", "BAX": "Barnaul", "BHK": "Bukhara", "BQS": "Blagoveshchensk", "BUS": "Batumi", "CCU": "Kolkata", "CEE": "Cherepovets", "CEK": "Chelyabinsk", "CIT": "Shymkent", "CSY": "Cheboksary", "DAC": "Dhaka", "DEL": "Delhi", "DME": "Moscow Domodedovo", "DOH": "Doha", "DXB": "Dubai", "DYR": "Anadyr", "DYU": "Dushanbe", "DZN": "Zhezkazgan", "EVN": "Yerevan", "FRU": "Bishkek", "GDX": "Magadan", "GDZ": "Gelendzhik", "GNJ": "Ganja", "GOI": "Goa", "GOJ": "Nizhny Novgorod", "GRV": "Grozny", "GSV": "Saratov", "GUW": "Atyrau", "GYD": "Baku", "HAN": "Hanoi", "HAV": "Havana", "HMA": "Khanty-Mansiysk", "HRB": "Harbin", "HRG": "Hurghada", "HSA": "Turkistan", "HTA": "Chita", "HYD": "Hyderabad", "IJK": "Izhevsk", "IKA": "Tehran", "IKT": "Irkutsk", "IST": "Istanbul", "KGD": "Kaliningrad", "KGF": "Karaganda", "KHV": "Khabarovsk", "KJA": "Krasnoyarsk", "KRR": "Krasnodar", "KRW": "Turkmenbashi", "KSN": "Kostanay", "KUF": "Samara", "KUT": "Kutaisi", "KVX": "Kirov", "KZN": "Kazan", "LED": "Saint Petersburg", "MCX": "Makhachkala", "MJZ": "Mirny", "MMK": "Murmansk", "MRV": "Mineralnye Vody", "MSQ": "Minsk", "NAJ": "Nakhchivan", "NBC": "Nizhnekamsk", "NCU": "Nukus", "NJC": "Nizhnevartovsk", "NMA": "Namangan", "NNM": "Naryan-Mar", "NOJ": "Noyabrsk", "NOZ": "Novokuznetsk", "NQZ": "Astana", "NSK": "Norilsk", "NUX": "Novy Urengoy", "NYM": "Nadym", "OGZ": "Vladikavkaz", "OMS": "Omsk", "OVB": "Novosibirsk", "PEE": "Perm", "PEK": "Beijing Capital", "PKC": "Petropavlovsk-Kamchatsky", "PKX": "Beijing Daxing", "PVG": "Shanghai Pudong", "REN": "Orenburg", "RGK": "Gorno-Altaysk", "SCO": "Aktau", "SCW": "Syktyvkar", "SGC": "Surgut", "SKD": "Samarkand", "SLY": "Salekhard", "SSH": "Sharm el-Sheikh", "STW": "Stavropol", "SVO": "Moscow Sheremetyevo", "SVX": "Yekaterinburg", "TAS": "Tashkent", "TBS": "Tbilisi", "TJM": "Tyumen", "TLV": "Tel Aviv", "TOF": "Tomsk", "UBN": "Ulaanbaatar", "UFA": "Ufa", "UGC": "Urgench", "UKK": "Oskemen", "ULV": "Ulyanovsk", "URA": "Oral", "URC": "Urumqi", "UUD": "Ulan-Ude", "UUS": "Yuzhno-Sakhalinsk", "VKO": "Moscow Vnukovo", "VOG": "Volgograd", "VRA": "Varadero", "VVO": "Vladivostok", "YKS": "Yakutsk"};var HOT={"SVO": [{"n": "Park Lodge", "stars": 5, "rate": 165, "note": "Central, with a restaurant and spa"}, {"n": "Hotel Moskva", "stars": 4, "rate": 93, "note": "Quiet rooms, good breakfast, 10 minutes to the centre"}, {"n": "Gostinitsa Yubileynaya", "stars": 3, "rate": 55, "note": "Simple and clean, close to the airport express"}], "LED": [{"n": "Station Hotel", "stars": 5, "rate": 234, "note": "Central, with a restaurant and spa"}, {"n": "Park Lodge", "stars": 4, "rate": 132, "note": "Quiet rooms, good breakfast, 10 minutes to the centre"}, {"n": "Hotel Kosmos", "stars": 3, "rate": 78, "note": "Simple and clean, close to the airport express"}], "AER": [{"n": "Hotel Metropol", "stars": 5, "rate": 210, "note": "Central, with a restaurant and spa"}, {"n": "Hotel Zarya", "stars": 4, "rate": 119, "note": "Quiet rooms, good breakfast, 10 minutes to the centre"}, {"n": "Hotel Rossiya", "stars": 3, "rate": 70, "note": "Simple and clean, close to the airport express"}], "SVX": [{"n": "Grand Hotel", "stars": 5, "rate": 210, "note": "Central, with a restaurant and spa"}, {"n": "Hotel Moskva", "stars": 4, "rate": 119, "note": "Quiet rooms, good breakfast, 10 minutes to the centre"}, {"n": "Hotel Volga", "stars": 3, "rate": 70, "note": "Simple and clean, close to the airport express"}], "KJA": [{"n": "Riverside House", "stars": 5, "rate": 255, "note": "Central, with a restaurant and spa"}, {"n": "Hotel Volga", "stars": 4, "rate": 144, "note": "Quiet rooms, good breakfast, 10 minutes to the centre"}, {"n": "Hotel Sputnik", "stars": 3, "rate": 85, "note": "Simple and clean, close to the airport express"}], "VVO": [{"n": "Harbour View Hotel", "stars": 5, "rate": 210, "note": "Central, with a restaurant and spa"}, {"n": "Hotel Zarya", "stars": 4, "rate": 119, "note": "Quiet rooms, good breakfast, 10 minutes to the centre"}, {"n": "Park Lodge", "stars": 3, "rate": 70, "note": "Simple and clean, close to the airport express"}], "MRV": [{"n": "Hotel Volga", "stars": 5, "rate": 144, "note": "Central, with a restaurant and spa"}, {"n": "Park Lodge", "stars": 4, "rate": 81, "note": "Quiet rooms, good breakfast, 10 minutes to the centre"}, {"n": "Hotel Sputnik", "stars": 3, "rate": 48, "note": "Simple and clean, close to the airport express"}], "KZN": [{"n": "Harbour View Hotel", "stars": 5, "rate": 210, "note": "Central, with a restaurant and spa"}, {"n": "Station Hotel", "stars": 4, "rate": 119, "note": "Quiet rooms, good breakfast, 10 minutes to the centre"}, {"n": "Hotel Volga", "stars": 3, "rate": 70, "note": "Simple and clean, close to the airport express"}], "OVB": [{"n": "Hotel Ural", "stars": 5, "rate": 255, "note": "Central, with a restaurant and spa"}, {"n": "Hotel Volga", "stars": 4, "rate": 144, "note": "Quiet rooms, good breakfast, 10 minutes to the centre"}, {"n": "Hotel Metropol", "stars": 3, "rate": 85, "note": "Simple and clean, close to the airport express"}], "IKT": [{"n": "Hotel Sputnik", "stars": 5, "rate": 255, "note": "Central, with a restaurant and spa"}, {"n": "Hotel Metropol", "stars": 4, "rate": 144, "note": "Quiet rooms, good breakfast, 10 minutes to the centre"}, {"n": "Grand Hotel", "stars": 3, "rate": 85, "note": "Simple and clean, close to the airport express"}], "KGD": [{"n": "Riverside House", "stars": 5, "rate": 165, "note": "Central, with a restaurant and spa"}, {"n": "Hotel Zarya", "stars": 4, "rate": 93, "note": "Quiet rooms, good breakfast, 10 minutes to the centre"}, {"n": "Station Hotel", "stars": 3, "rate": 55, "note": "Simple and clean, close to the airport express"}], "MSQ": [{"n": "Hotel Rossiya", "stars": 5, "rate": 210, "note": "Central, with a restaurant and spa"}, {"n": "Station Hotel", "stars": 4, "rate": 119, "note": "Quiet rooms, good breakfast, 10 minutes to the centre"}, {"n": "Hotel Sputnik", "stars": 3, "rate": 70, "note": "Simple and clean, close to the airport express"}], "TAS": [{"n": "Park Lodge", "stars": 5, "rate": 234, "note": "Central, with a restaurant and spa"}, {"n": "Gostinitsa Yubileynaya", "stars": 4, "rate": 132, "note": "Quiet rooms, good breakfast, 10 minutes to the centre"}, {"n": "Harbour View Hotel", "stars": 3, "rate": 78, "note": "Simple and clean, close to the airport express"}], "GYD": [{"n": "The Old Post House", "stars": 5, "rate": 144, "note": "Central, with a restaurant and spa"}, {"n": "Grand Hotel", "stars": 4, "rate": 81, "note": "Quiet rooms, good breakfast, 10 minutes to the centre"}, {"n": "Hotel Ural", "stars": 3, "rate": 48, "note": "Simple and clean, close to the airport express"}], "EVN": [{"n": "The Old Post House", "stars": 5, "rate": 255, "note": "Central, with a restaurant and spa"}, {"n": "Grand Hotel", "stars": 4, "rate": 144, "note": "Quiet rooms, good breakfast, 10 minutes to the centre"}, {"n": "Riverside House", "stars": 3, "rate": 85, "note": "Simple and clean, close to the airport express"}], "TBS": [{"n": "Station Hotel", "stars": 5, "rate": 144, "note": "Central, with a restaurant and spa"}, {"n": "Hotel Ural", "stars": 4, "rate": 81, "note": "Quiet rooms, good breakfast, 10 minutes to the centre"}, {"n": "Hotel Moskva", "stars": 3, "rate": 48, "note": "Simple and clean, close to the airport express"}], "ALA": [{"n": "Riverside House", "stars": 5, "rate": 255, "note": "Central, with a restaurant and spa"}, {"n": "Harbour View Hotel", "stars": 4, "rate": 144, "note": "Quiet rooms, good breakfast, 10 minutes to the centre"}, {"n": "Park Lodge", "stars": 3, "rate": 85, "note": "Simple and clean, close to the airport express"}], "NQZ": [{"n": "Hotel Kosmos", "stars": 5, "rate": 186, "note": "Central, with a restaurant and spa"}, {"n": "Hotel Zarya", "stars": 4, "rate": 105, "note": "Quiet rooms, good breakfast, 10 minutes to the centre"}, {"n": "Grand Hotel", "stars": 3, "rate": 62, "note": "Simple and clean, close to the airport express"}], "IST": [{"n": "Hotel Moskva", "stars": 5, "rate": 255, "note": "Central, with a restaurant and spa"}, {"n": "Park Lodge", "stars": 4, "rate": 144, "note": "Quiet rooms, good breakfast, 10 minutes to the centre"}, {"n": "Hotel Ural", "stars": 3, "rate": 85, "note": "Simple and clean, close to the airport express"}], "DXB": [{"n": "Riverside House", "stars": 5, "rate": 210, "note": "Central, with a restaurant and spa"}, {"n": "The Old Post House", "stars": 4, "rate": 119, "note": "Quiet rooms, good breakfast, 10 minutes to the centre"}, {"n": "Station Hotel", "stars": 3, "rate": 70, "note": "Simple and clean, close to the airport express"}], "DOH": [{"n": "Station Hotel", "stars": 5, "rate": 255, "note": "Central, with a restaurant and spa"}, {"n": "Harbour View Hotel", "stars": 4, "rate": 144, "note": "Quiet rooms, good breakfast, 10 minutes to the centre"}, {"n": "Hotel Rossiya", "stars": 3, "rate": 85, "note": "Simple and clean, close to the airport express"}], "DEL": [{"n": "Gostinitsa Yubileynaya", "stars": 5, "rate": 165, "note": "Central, with a restaurant and spa"}, {"n": "Hotel Kosmos", "stars": 4, "rate": 93, "note": "Quiet rooms, good breakfast, 10 minutes to the centre"}, {"n": "Hotel Volga", "stars": 3, "rate": 55, "note": "Simple and clean, close to the airport express"}], "GOI": [{"n": "Hotel Moskva", "stars": 5, "rate": 210, "note": "Central, with a restaurant and spa"}, {"n": "Hotel Sputnik", "stars": 4, "rate": 119, "note": "Quiet rooms, good breakfast, 10 minutes to the centre"}, {"n": "Park Lodge", "stars": 3, "rate": 70, "note": "Simple and clean, close to the airport express"}], "HAN": [{"n": "Hotel Moskva", "stars": 5, "rate": 255, "note": "Central, with a restaurant and spa"}, {"n": "Hotel Volga", "stars": 4, "rate": 144, "note": "Quiet rooms, good breakfast, 10 minutes to the centre"}, {"n": "Hotel Sputnik", "stars": 3, "rate": 85, "note": "Simple and clean, close to the airport express"}], "PEK": [{"n": "The Old Post House", "stars": 5, "rate": 186, "note": "Central, with a restaurant and spa"}, {"n": "Gostinitsa Yubileynaya", "stars": 4, "rate": 105, "note": "Quiet rooms, good breakfast, 10 minutes to the centre"}, {"n": "Grand Hotel", "stars": 3, "rate": 62, "note": "Simple and clean, close to the airport express"}], "PVG": [{"n": "Hotel Metropol", "stars": 5, "rate": 210, "note": "Central, with a restaurant and spa"}, {"n": "Hotel Volga", "stars": 4, "rate": 119, "note": "Quiet rooms, good breakfast, 10 minutes to the centre"}, {"n": "Hotel Moskva", "stars": 3, "rate": 70, "note": "Simple and clean, close to the airport express"}], "HAV": [{"n": "Hotel Volga", "stars": 5, "rate": 165, "note": "Central, with a restaurant and spa"}, {"n": "Gostinitsa Yubileynaya", "stars": 4, "rate": 93, "note": "Quiet rooms, good breakfast, 10 minutes to the centre"}, {"n": "Station Hotel", "stars": 3, "rate": 55, "note": "Simple and clean, close to the airport express"}], "VRA": [{"n": "Gostinitsa Yubileynaya", "stars": 5, "rate": 144, "note": "Central, with a restaurant and spa"}, {"n": "The Old Post House", "stars": 4, "rate": 81, "note": "Quiet rooms, good breakfast, 10 minutes to the centre"}, {"n": "Hotel Sputnik", "stars": 3, "rate": 48, "note": "Simple and clean, close to the airport express"}], "HRG": [{"n": "Hotel Moskva", "stars": 5, "rate": 144, "note": "Central, with a restaurant and spa"}, {"n": "Hotel Ural", "stars": 4, "rate": 81, "note": "Quiet rooms, good breakfast, 10 minutes to the centre"}, {"n": "Hotel Volga", "stars": 3, "rate": 48, "note": "Simple and clean, close to the airport express"}], "AYT": [{"n": "Riverside House", "stars": 5, "rate": 210, "note": "Central, with a restaurant and spa"}, {"n": "Hotel Sputnik", "stars": 4, "rate": 119, "note": "Quiet rooms, good breakfast, 10 minutes to the centre"}, {"n": "Hotel Kosmos", "stars": 3, "rate": 70, "note": "Simple and clean, close to the airport express"}], "TLV": [{"n": "Grand Hotel", "stars": 5, "rate": 210, "note": "Central, with a restaurant and spa"}, {"n": "Hotel Metropol", "stars": 4, "rate": 119, "note": "Quiet rooms, good breakfast, 10 minutes to the centre"}, {"n": "Hotel Moskva", "stars": 3, "rate": 70, "note": "Simple and clean, close to the airport express"}], "KHV": [{"n": "Hotel Rossiya", "stars": 5, "rate": 186, "note": "Central, with a restaurant and spa"}, {"n": "Grand Hotel", "stars": 4, "rate": 105, "note": "Quiet rooms, good breakfast, 10 minutes to the centre"}, {"n": "Station Hotel", "stars": 3, "rate": 62, "note": "Simple and clean, close to the airport express"}], "YKS": [{"n": "Hotel Rossiya", "stars": 5, "rate": 144, "note": "Central, with a restaurant and spa"}, {"n": "Station Hotel", "stars": 4, "rate": 81, "note": "Quiet rooms, good breakfast, 10 minutes to the centre"}, {"n": "Hotel Volga", "stars": 3, "rate": 48, "note": "Simple and clean, close to the airport express"}], "PKC": [{"n": "Hotel Volga", "stars": 5, "rate": 255, "note": "Central, with a restaurant and spa"}, {"n": "Hotel Rossiya", "stars": 4, "rate": 144, "note": "Quiet rooms, good breakfast, 10 minutes to the centre"}, {"n": "Park Lodge", "stars": 3, "rate": 85, "note": "Simple and clean, close to the airport express"}]};
+var $=function(s){return document.querySelector(s)};var FL=null,sel={},flight=null;
+function city(c){return CITY[c]||c}
+function haul(b){return b>=360?'long':(b>=180?'medium':'short')}
+function nights(){var a=new Date($('#in').value),b=new Date($('#out').value);return Math.round((b-a)/864e5)}
+function money(n){return '$'+n.toLocaleString('en-GB')}
+function step(n){['s1','s2','s3','s4'].forEach(function(id,i){$('#'+id).hidden=i!==n-1});document.querySelectorAll('.steps li').forEach(function(l,i){if(i===n-1)l.setAttribute('aria-current','step');else l.removeAttribute('aria-current')});
+ var h=$('#s'+n+' h2');if(h){h.tabIndex=-1;h.focus({preventScroll:false})}}
+(function(){var s=$('#city');Object.keys(HOT).sort(function(a,b){return city(a).localeCompare(city(b))}).forEach(function(c){var o=document.createElement('option');o.value=c;o.textContent=city(c);s.appendChild(o)});
+ var t=new Date();t.setDate(t.getDate()+14);var t2=new Date(t);t2.setDate(t2.getDate()+3);$('#in').value=t.toISOString().slice(0,10);$('#out').value=t2.toISOString().slice(0,10);
+ $('#in').min=new Date().toISOString().slice(0,10)})();
+fetch(TT).then(function(r){return r.json()}).then(function(j){FL={};j.rows.forEach(function(r){FL[r[0].replace(/^SUPX1\s*/,'').trim()]={o:r[1],d:r[2],b:r[6]}})}).catch(function(){});
+function checkFlight(){var mode=document.querySelector('input[name=fl]:checked').value;var note=$('#fnote');flight=null;$('#fnum').disabled=mode!=='yes';
+ if(mode!=='yes'){note.textContent='No flight: the full room rate applies.';note.className='fnote';return}
+ var v=($('#fnum').value||'').toUpperCase().replace(/^SU\s*|^SUPX1\s*/,'').replace(/\s/g,'');if(!v){note.textContent='Enter your SU flight number, for example SU 1560.';note.className='fnote';return}
+ if(!FL){note.textContent='Checking the timetable…';note.className='fnote';setTimeout(checkFlight,600);return}
+ var f=FL[v];if(!f){note.textContent='We could not find SU '+v+' in the timetable. Check the number, or choose "No flight".';note.className='fnote bad';return}
+ flight={n:'SU '+v,o:f.o,d:f.d,b:f.b,h:haul(f.b)};var c=$('#city').value;
+ var match=f.d===c||f.o===c;
+ note.innerHTML='SU '+v+': '+city(f.o)+' to '+city(f.d)+', '+Math.floor(f.b/60)+'h '+String(f.b%60).padStart(2,'0')+'m, a '+flight.h+'-haul flight. '+(flight.h==='long'?'Your hotel is free.':'You get 30% off.')+(match?'':' <br>Note: this flight does not serve '+city(c)+', so the discount will not apply.');
+ note.className='fnote '+(match?'ok':'bad');if(!match)flight.nomatch=true}
+document.querySelectorAll('input[name=fl]').forEach(function(r){r.onchange=checkFlight});$('#fnum').oninput=function(){clearTimeout(window._f);window._f=setTimeout(checkFlight,250)};$('#city').onchange=checkFlight;
+function priceFor(rate){var n=nights(),full=rate*n,mode=document.querySelector('input[name=fl]:checked').value;
+ if(mode!=='yes'||!flight||flight.nomatch)return {full:full,pay:full,label:'Full rate'};
+ if(flight.h==='long')return {full:full,pay:0,label:'Free with your long-haul flight'};return {full:full,pay:Math.round(full*0.7),label:'30% off with your flight'}}
+$('#go').onclick=function(){var n=nights();var e=$('#e1');
+ if(!(n>0)){e.textContent='Check-out must be after check-in.';return} if(n>14){e.textContent='Bookings are limited to 14 nights.';return}
+ var mode=document.querySelector('input[name=fl]:checked').value;if(mode==='yes'&&!flight){e.textContent='Enter a valid SU flight number, or choose "No flight".';return}
+ e.textContent='';var c=$('#city').value;$('#hcity').textContent=city(c);$('#hn').textContent=n+(n===1?' night':' nights');
+ $('#list').innerHTML=HOT[c].map(function(h,i){var p=priceFor(h.rate);return '<div class="hotel"><div><h3>'+h.n+'</h3><span class="st" aria-label="'+h.stars+' stars">'+'★'.repeat(h.stars)+'</span><p>'+h.note+'</p></div><div class="price">'+(p.pay<p.full?'<s>'+money(p.full)+'</s>':'')+'<b>'+(p.pay===0?'Free':money(p.pay))+'</b><small>'+p.label+'</small><button class="btn" type="button" data-i="'+i+'" style="margin-top:8px">Choose</button></div></div>'}).join('')+
+ (flight&&flight.h==='long'?'<p class="small" style="margin-top:12px">The free hotel is optional. If you would rather not stay, simply skip this step.</p>':'');
+ $('#list').querySelectorAll('[data-i]').forEach(function(b){b.onclick=function(){sel=HOT[c][+b.dataset.i];sel.city=c;review()}});step(2)};
+function review(){var p=priceFor(sel.rate),n=nights();
+ $('#sum').innerHTML='<dt>Hotel</dt><dd>'+sel.n+', '+city(sel.city)+'</dd><dt>Dates</dt><dd>'+new Date($('#in').value).toLocaleDateString('en-GB',{day:'numeric',month:'long'})+' to '+new Date($('#out').value).toLocaleDateString('en-GB',{day:'numeric',month:'long',year:'numeric'})+' ('+n+(n===1?' night':' nights')+')</dd><dt>Guests</dt><dd>'+$('#g').value+'</dd><dt>Flight</dt><dd>'+(flight&&!flight.nomatch?flight.n+' ('+flight.h+'-haul)':'None')+'</dd><dt>Rate</dt><dd>'+p.label+'</dd><dt>Total</dt><dd class="total">'+(p.pay===0?'Free':money(p.pay))+(p.pay<p.full?' <s class="small">'+money(p.full)+'</s>':'')+'</dd>';step(3)}
+$('#back1').onclick=function(){step(1)};$('#back2').onclick=function(){step(2)};
+$('#confirm').onclick=function(){if(!$('#agree').checked){$('#e3').textContent='Please confirm you have read the hotel rules.';$('#agree').focus();return}
+ if(!$('#name').value.trim()){$('#e3').textContent='Please enter the lead guest\'s name.';$('#name').focus();return}
+ $('#e3').textContent='';var ref='HS-'+Math.random().toString(36).slice(2,8).toUpperCase();$('#ref').textContent=ref;
+ $('#done').textContent=$('#name').value.trim()+', your room at '+sel.n+' in '+city(sel.city)+' is reserved. Show reference '+ref+' and your passport at check-in.';step(4)};
+$('#again').onclick=function(){step(1)};$('#print').onclick=function(){window.print()};
+</script>
+</body></html>

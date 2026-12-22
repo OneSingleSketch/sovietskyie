@@ -1,0 +1,556 @@
+<!DOCTYPE html><meta name="robots" content="noindex, nofollow">
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Airbus A321neo Seat Map</title>
+<style>
+    body {
+        background-color: #050507;
+        color: #ffffff;
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        margin: 0;
+        padding: 20px 20px 110px 20px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+
+        /* Cut corners at a 45-degree angle */
+        clip-path: polygon(
+            30px 0%, 
+            calc(100% - 30px) 0%, 
+            100% 30px, 
+            100% calc(100% - 30px), 
+            calc(100% - 30px) 100%, 
+            30px 100%, 
+            0% calc(100% - 30px), 
+            0% 30px
+        );
+    }
+
+    /* Aerodynamic Fuselage Silhouette */
+    .fuselage {
+        background-color: #e2e2e5;
+        width: 250px;
+        border-top-left-radius: 180px 300px;
+        border-top-right-radius: 180px 300px;
+        border-bottom-left-radius: 50px 150px;
+        border-bottom-right-radius: 50px 150px;
+        padding: 45px 10px 50px 10px;
+        position: relative;
+        box-shadow: 0 0 40px rgba(0,0,0,0.9), inset 0 0 15px rgba(0,0,0,0.15);
+        color: #111;
+        border: 2px solid #444;
+    }
+
+    /* Highlighted Emergency Exit Door Markers */
+    .exit-door-left, .exit-door-right {
+        position: absolute;
+        width: 4px;
+        height: 28px;
+        background-color: #f59e0b;
+        box-shadow: 0 0 8px #f59e0b;
+        border-radius: 2px;
+        z-index: 10;
+    }
+    .exit-door-left { left: -5px; }
+    .exit-door-right { right: -5px; }
+
+    .cockpit {
+        text-align: center;
+        font-size: 9px;
+        color: #666;
+        margin-bottom: 15px;
+        text-transform: uppercase;
+        letter-spacing: 2px;
+        border-bottom: 1px dashed #bbb;
+        padding-bottom: 8px;
+        font-weight: bold;
+    }
+
+    .cabin-title {
+        text-align: center;
+        font-size: 11px;
+        font-weight: bold;
+        color: #222225;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        margin-bottom: 15px;
+    }
+
+    /* Gray Interior Floor */
+    .cabin-interior {
+        position: relative;
+        background-color: #d4d4d8;
+        padding: 10px 4px;
+        border-radius: 12px;
+        box-shadow: inset 0 0 8px rgba(0,0,0,0.15);
+        border: 1px solid #a1a1aa;
+    }
+
+    .seat-rows-container {
+        position: relative;
+        z-index: 2;
+        width: 100%;
+    }
+
+    .row {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 6px;
+        position: relative;
+    }
+
+    .row.comfort-row {
+        margin-bottom: 16px; /* Pitch representation for 50" lie-flat */
+    }
+
+    .row.soviet-row {
+        margin-bottom: 10px; /* Pitch representation for 36" */
+    }
+
+    /* Center Aisle Row Numbers: Plain Black Text */
+    .aisle-number {
+        width: 20px;
+        height: 26px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 11px;
+        font-weight: bold;
+        color: #000000;
+        background: transparent;
+        border: none;
+        box-shadow: none;
+    }
+
+    .side {
+        display: flex;
+        gap: 2px;
+    }
+
+    /* Seats Structure */
+    .seat-wrapper {
+        position: relative;
+        padding: 0 2px;
+    }
+
+    .seat {
+        width: 18px;
+        height: 26px;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 8px;
+        font-weight: bold;
+        transition: all 0.15s ease;
+        box-shadow: 0 1px 3px rgba(0,0,0,0.3);
+        position: relative;
+    }
+
+    /* 1. People's Cabin Seats (Burgundy Fabric Body) */
+    .seat.peoples-seat {
+        background-color: #6b1426;
+        border-bottom: 5px solid #4a0d1a;
+        color: #ffffff;
+        border-radius: 3px;
+    }
+
+    /* 2. Soviet Class Seats (Navy Blue Leather Body with Black Fabric Headrest) */
+    .seat.soviet-seat {
+        width: 21px;
+        height: 28px;
+        background-color: #1b2a4a;          /* Navy Blue Leather Body */
+        border-bottom: 5px solid #111111;   /* Black Fabric Headrest */
+        color: #ffffff;
+        border-radius: 3px;
+    }
+
+    /* 3. Comfort Class Seats (Full Leather Burgundy Body with Cream Leather Headrest) */
+    .seat.comfort-seat {
+        width: 24px;
+        height: 30px;
+        background-color: #6b1426;          /* Burgundy Leather Body */
+        border-bottom: 6px solid #f5f5dc;   /* Cream Leather Headrest */
+        color: #f5f5dc;
+        border-radius: 4px;
+    }
+
+    /* Standard Seatback IFE Notch */
+    .seat::before {
+        content: '';
+        position: absolute;
+        top: 2px;
+        width: 10px;
+        height: 2px;
+        background-color: #3b82f6;
+        border-radius: 1px;
+        opacity: 0.85;
+    }
+
+    /* Comfort Class IFE Indicator */
+    .seat.comfort-seat::before {
+        top: 3px;
+        width: 12px;
+        height: 2px;
+        background-color: #60a5fa;
+    }
+
+    /* Bulkhead Row (Armrest IFE Indicator) */
+    .seat.armrest-screen::before {
+        top: 12px;
+        width: 2px;
+        height: 8px;
+        background-color: #60a5fa;
+        left: 0px;
+    }
+
+    /* Pillow Indicator on Seats (White Accent Corner Cushion) */
+    .seat::after {
+        content: '';
+        position: absolute;
+        bottom: 7px;
+        right: 2px;
+        width: 4px;
+        height: 3px;
+        background-color: #ffffff;
+        border-radius: 1px;
+        opacity: 0.8;
+    }
+
+    .seat-wrapper::before, .seat-wrapper::after {
+        content: '';
+        position: absolute;
+        top: 4px;
+        width: 2px;
+        height: 18px;
+        background-color: #444;
+        border-radius: 1px;
+    }
+    .seat-wrapper::before { left: 0; }
+    .seat-wrapper::after { right: 0; }
+
+    .seat:hover {
+        transform: scale(1.08);
+        z-index: 5;
+    }
+
+    .seat.selected {
+        background-color: #1b4d3e !important;
+        border-bottom-color: #2ecc71 !important;
+        color: #fff !important;
+        box-shadow: 0 0 6px #2ecc71;
+    }
+
+    .facility {
+        background-color: #e2e8f0;
+        color: #334155;
+        font-size: 8px;
+        text-align: center;
+        padding: 5px;
+        border-radius: 3px;
+        margin: 8px 0;
+        font-weight: bold;
+        letter-spacing: 0.5px;
+        border: 1px solid #cbd5e1;
+        position: relative;
+        z-index: 2;
+    }
+
+    .facility.divider {
+        background-color: #475569;
+        color: #f8fafc;
+        border-color: #334155;
+        font-size: 7px;
+        padding: 3px;
+        margin: 10px 0;
+    }
+
+    .facility.lav {
+        background-color: #dbeafe;
+        color: #1e3a8a;
+        border-color: #93c5fd;
+    }
+
+    /* Fixed Bottom Panel with angled corners */
+    .bottom-panel {
+        position: fixed;
+        bottom: -220px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 90%;
+        max-width: 380px;
+        background: #111115;
+        border: 1px solid #2a2a32;
+        padding: 15px;
+        box-shadow: 0 -5px 20px rgba(0,0,0,0.8);
+        color: #fff;
+        transition: bottom 0.3s ease-in-out;
+        z-index: 1000;
+        
+        clip-path: polygon(
+            15px 0%, 
+            calc(100% - 15px) 0%, 
+            100% 15px, 
+            100% 100%, 
+            0% 100%, 
+            0% 15px
+        );
+    }
+
+    .bottom-panel.active {
+        bottom: 0;
+    }
+
+    .panel-header {
+        font-size: 14px;
+        font-weight: bold;
+        color: #2ecc71;
+        margin-bottom: 5px;
+    }
+
+    .panel-body {
+        font-size: 11px;
+        color: #ccc;
+        line-height: 1.4;
+    }
+
+    .info-tag {
+        padding: 6px;
+        border-radius: 4px;
+        margin-top: 6px;
+        font-size: 10px;
+    }
+
+    .ife-tag {
+        background: rgba(59, 130, 246, 0.15);
+        border: 1px solid #3b82f6;
+        color: #93c5fd;
+    }
+
+    .exit-warning {
+        background: rgba(245, 158, 11, 0.15);
+        border: 1px solid #f59e0b;
+        color: #fbbf24;
+    }
+
+    .recline-warning {
+        background: rgba(239, 68, 68, 0.15);
+        border: 1px solid #ef4444;
+        color: #fca5a5;
+    }
+</style>
+</head>
+<body>
+
+<div class="fuselage">
+    <div class="cockpit">AIRBUS A321neo</div>
+    <div class="cabin-title">3-Class Layout</div>
+    
+    <!-- Gray Interior Container -->
+    <div class="cabin-interior">
+        <div class="facility lav">Lavatory</div>
+        <div class="facility">Forward Galley</div>
+
+        <div class="seat-rows-container" id="seat-map-rows"></div>
+
+        <div class="facility">Aft Galley</div>
+        <div class="facility lav">Lavatories</div>
+    </div>
+</div>
+
+<!-- Bottom Info Banner -->
+<div class="bottom-panel" id="bottomPanel">
+    <div class="panel-header" id="panelSeatTitle">Seat Details</div>
+    <div class="panel-body" id="panelSeatBody"></div>
+</div>
+
+<script>
+    const bulkheadRows = [1, 10, 13]; 
+    const exitRows = [15, 25];   // Emergency exit door rows
+    const noReclineRows = [32];  // Rear bulkhead row
+    let currentSelectedSeat = null;
+
+    const mapContainer = document.getElementById('seat-map-rows');
+
+    // 1. Comfort Class (18 seats total: Rows 1-9 in 1-1 layout: Seat A & Seat B)
+    for (let r = 1; r <= 9; r++) {
+        const rowDiv = createRow(r, ['A'], ['B'], 'comfort');
+        mapContainer.appendChild(rowDiv);
+    }
+
+    // Divider 1
+    mapContainer.appendChild(createDivider("Comfort Class / Soviet Class Divider"));
+
+    // 2. Soviet Class (12 seats total: Rows 10-12, 2-2 layout: A, B & C, D)
+    for (let r = 10; r <= 12; r++) {
+        const rowDiv = createRow(r, ['A', 'B'], ['C', 'D'], 'soviet');
+        mapContainer.appendChild(rowDiv);
+    }
+
+    // Divider 2
+    mapContainer.appendChild(createDivider("Soviet Class / People's Cabin Divider"));
+
+    // 3. People's Cabin (120 seats total: Rows 13-32, 3-3 layout: A, B, C & D, E, F)
+    for (let r = 13; r <= 32; r++) {
+        const rowDiv = createRow(r, ['A', 'B', 'C'], ['D', 'E', 'F'], 'peoples');
+        mapContainer.appendChild(rowDiv);
+    }
+
+    function createDivider(text) {
+        const divider = document.createElement('div');
+        divider.className = 'facility divider';
+        divider.innerText = text;
+        return divider;
+    }
+
+    function createRow(rowNum, leftCols, rightCols, cabinType) {
+        const rowDiv = document.createElement('div');
+        rowDiv.className = `row ${cabinType}-row`;
+
+        // Exit Door Markers
+        if (exitRows.includes(rowNum)) {
+            const doorL = document.createElement('div');
+            doorL.className = 'exit-door-left';
+            const doorR = document.createElement('div');
+            doorR.className = 'exit-door-right';
+            rowDiv.appendChild(doorL);
+            rowDiv.appendChild(doorR);
+        }
+
+        // Left Side
+        const leftSide = document.createElement('div');
+        leftSide.className = 'side';
+        leftCols.forEach(col => {
+            const seatId = rowNum + col;
+            leftSide.appendChild(createSeatWrapper(seatId, col, rowNum, cabinType));
+        });
+        rowDiv.appendChild(leftSide);
+
+        // Center Aisle
+        const aisle = document.createElement('div');
+        aisle.className = 'aisle-number';
+        aisle.innerText = rowNum;
+        rowDiv.appendChild(aisle);
+
+        // Right Side
+        const rightSide = document.createElement('div');
+        rightSide.className = 'side';
+        rightCols.forEach(col => {
+            const seatId = rowNum + col;
+            rightSide.appendChild(createSeatWrapper(seatId, col, rowNum, cabinType));
+        });
+        rowDiv.appendChild(rightSide);
+
+        return rowDiv;
+    }
+
+    function createSeatWrapper(seatId, colLabel, rowNumber, cabinType) {
+        const wrapper = document.createElement('div');
+        wrapper.className = 'seat-wrapper';
+
+        const seat = document.createElement('div');
+        const isBulkhead = bulkheadRows.includes(rowNumber);
+        
+        seat.className = `seat ${cabinType}-seat`;
+        if (isBulkhead) {
+            seat.classList.add('armrest-screen');
+        }
+
+        seat.innerText = colLabel;
+        seat.setAttribute('data-seat', seatId);
+        
+        seat.onclick = () => toggleSeat(seat, seatId, rowNumber, cabinType);
+
+        wrapper.appendChild(seat);
+        return wrapper;
+    }
+
+    function toggleSeat(seatElement, seatId, rowNumber, cabinType) {
+        const panel = document.getElementById('bottomPanel');
+
+        if (currentSelectedSeat === seatId) {
+            seatElement.classList.remove('selected');
+            currentSelectedSeat = null;
+            panel.classList.remove('active');
+            return;
+        }
+
+        document.querySelectorAll('.seat').forEach(s => s.classList.remove('selected'));
+
+        seatElement.classList.add('selected');
+        currentSelectedSeat = seatId;
+
+        const isBulkhead = bulkheadRows.includes(rowNumber);
+        const isExitRow = exitRows.includes(rowNumber);
+        const isNoReclineRow = noReclineRows.includes(rowNumber);
+        
+        const panelTitle = document.getElementById('panelSeatTitle');
+        const panelBody = document.getElementById('panelSeatBody');
+
+        panelTitle.innerText = `Seat ${seatId} Selected`;
+
+        let content = '';
+        if (cabinType === 'comfort') {
+            content = `
+                <strong>Comfort Class (1-1 Layout)</strong><br>
+                Pitch: 50" (72" Lie-Flat Sleeping Length) | Width: 22"<br>
+                Full Leather Burgundy Body with Cream Leather Headrest
+            `;
+        } else if (cabinType === 'soviet') {
+            content = `
+                <strong>Soviet Class (2-2 Layout)</strong><br>
+                Pitch: 36" | Width: 19"<br>
+                Navy Blue Leather Body with Black Fabric Headrest
+            `;
+        } else {
+            content = `
+                <strong>People's Cabin (3-3 Layout)</strong><br>
+                Pitch: 31" | Width: 18"<br>
+                Solid Burgundy Fabric Upholstery
+            `;
+        }
+
+        if (isBulkhead) {
+            content += `
+                <div class="info-tag ife-tag">
+                    <strong>In-Flight Entertainment & Amenities</strong><br>
+                    HD Touchscreen IFE Screen extends out of armrest. Complimentary Pillow Included.
+                </div>
+            `;
+        } else {
+            content += `
+                <div class="info-tag ife-tag">
+                    <strong>In-Flight Entertainment & Amenities</strong><br>
+                    Personal Seatback HD Touchscreen IFE Included. Complimentary Pillow Included.
+                </div>
+            `;
+        }
+
+        if (isExitRow) {
+            content += `
+                <div class="info-tag exit-warning">
+                    <strong>Emergency Exit Row (Extra Legroom)</strong><br>
+                    Passenger must be fluent in Russian and willing to assist in an emergency.
+                </div>
+            `;
+        }
+
+        if (isNoReclineRow) {
+            content += `
+                <div class="info-tag recline-warning">
+                    <strong>Limited / No Recline</strong><br>
+                    Seat pitch is restricted due to proximity to the rear galley/wall.
+                </div>
+            `;
+        }
+
+        panelBody.innerHTML = content;
+        panel.classList.add('active');
+    }
+</script>
+
+</body>
+</html>

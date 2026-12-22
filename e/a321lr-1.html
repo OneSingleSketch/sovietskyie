@@ -1,0 +1,443 @@
+<!DOCTYPE html><meta name="robots" content="noindex, nofollow">
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Airbus A321LR Seat Map (People's Cabin)</title>
+<style>
+    body {
+        background-color: #050507;
+        color: #ffffff;
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        margin: 0;
+        padding: 20px 20px 110px 20px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+
+        clip-path: polygon(
+            30px 0%, 
+            calc(100% - 30px) 0%, 
+            100% 30px, 
+            100% calc(100% - 30px), 
+            calc(100% - 30px) 100%, 
+            30px 100%, 
+            0% calc(100% - 30px), 
+            0% 30px
+        );
+    }
+
+    .fuselage {
+        background-color: #e2e2e5;
+        width: 260px;
+        border-top-left-radius: 180px 300px;
+        border-top-right-radius: 180px 300px;
+        border-bottom-left-radius: 50px 150px;
+        border-bottom-right-radius: 50px 150px;
+        padding: 45px 10px 50px 10px;
+        position: relative;
+        box-shadow: 0 0 40px rgba(0,0,0,0.9), inset 0 0 15px rgba(0,0,0,0.15);
+        color: #111;
+        border: 2px solid #444;
+    }
+
+    .exit-door-left, .exit-door-right {
+        position: absolute;
+        width: 4px;
+        height: 28px;
+        background-color: #f59e0b;
+        box-shadow: 0 0 8px #f59e0b;
+        border-radius: 2px;
+        z-index: 10;
+    }
+    .exit-door-left { left: -5px; }
+    .exit-door-right { right: -5px; }
+
+    .cockpit {
+        text-align: center;
+        font-size: 9px;
+        color: #666;
+        margin-bottom: 15px;
+        text-transform: uppercase;
+        letter-spacing: 2px;
+        border-bottom: 1px dashed #bbb;
+        padding-bottom: 8px;
+        font-weight: bold;
+    }
+
+    .cabin-title {
+        text-align: center;
+        font-size: 11px;
+        font-weight: bold;
+        color: #222225;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        margin-bottom: 15px;
+    }
+
+    .cabin-interior {
+        position: relative;
+        background-color: #d4d4d8;
+        padding: 10px 4px;
+        border-radius: 12px;
+        box-shadow: inset 0 0 8px rgba(0,0,0,0.15);
+        border: 1px solid #a1a1aa;
+    }
+
+    .seat-rows-container {
+        position: relative;
+        z-index: 2;
+        width: 100%;
+    }
+
+    .row {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 6px; /* 31" pitch compact alignment */
+        position: relative;
+    }
+
+    .aisle-number {
+        width: 18px;
+        height: 24px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 9px;
+        font-weight: bold;
+        color: #000000;
+        background: transparent;
+    }
+
+    .side {
+        display: flex;
+        gap: 2px;
+    }
+
+    .seat-wrapper {
+        position: relative;
+        padding: 0 1px;
+    }
+
+    .seat {
+        width: 18px;
+        height: 25px;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 7px;
+        font-weight: bold;
+        transition: all 0.15s ease;
+        box-shadow: 0 1px 3px rgba(0,0,0,0.3);
+        position: relative;
+        border-radius: 3px;
+    }
+
+    /* Burgundy Leather Seats (A, C, D, F) with Black Leather Headrests */
+    .seat.burgundy-seat {
+        background-color: #6b1426;         /* Burgundy Leather Body */
+        border-bottom: 5px solid #111111;  /* Black Leather Headrest */
+        color: #f5f5dc;
+    }
+
+    /* Black Leather Seats (B, E) with Burgundy Leather Headrests */
+    .seat.black-seat {
+        background-color: #1a1a1a;         /* Black Leather Body */
+        border-bottom: 5px solid #6b1426;  /* Burgundy Leather Headrest */
+        color: #ffffff;
+    }
+
+    /* Seatback IFE Screen Indicator */
+    .seat::before {
+        content: '';
+        position: absolute;
+        top: 2px;
+        width: 9px;
+        height: 2px;
+        background-color: #3b82f6;
+        border-radius: 1px;
+        opacity: 0.9;
+    }
+
+    /* Small Pillow Indicator on Seats (Compact cushion accent) */
+    .seat::after {
+        content: '';
+        position: absolute;
+        bottom: 6px;
+        right: 2px;
+        width: 3px;
+        height: 2px;
+        background-color: #ffffff;
+        border-radius: 1px;
+        opacity: 0.85;
+    }
+
+    .seat-wrapper::before, .seat-wrapper::after {
+        content: '';
+        position: absolute;
+        top: 3px;
+        width: 1px;
+        height: 18px;
+        background-color: #444;
+    }
+    .seat-wrapper::before { left: 0; }
+    .seat-wrapper::after { right: 0; }
+
+    .seat:hover {
+        transform: scale(1.12);
+        z-index: 5;
+    }
+
+    .seat.selected {
+        background-color: #1b4d3e !important;
+        border-bottom-color: #2ecc71 !important;
+        color: #fff !important;
+        box-shadow: 0 0 6px #2ecc71;
+    }
+
+    .facility {
+        background-color: #e2e8f0;
+        color: #334155;
+        font-size: 8px;
+        text-align: center;
+        padding: 4px;
+        border-radius: 3px;
+        margin: 6px 0;
+        font-weight: bold;
+        letter-spacing: 0.5px;
+        border: 1px solid #cbd5e1;
+        position: relative;
+        z-index: 2;
+    }
+
+    .facility.lav {
+        background-color: #dbeafe;
+        color: #1e3a8a;
+        border-color: #93c5fd;
+    }
+
+    .bottom-panel {
+        position: fixed;
+        bottom: -220px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 90%;
+        max-width: 380px;
+        background: #111115;
+        border: 1px solid #2a2a32;
+        padding: 15px;
+        box-shadow: 0 -5px 20px rgba(0,0,0,0.8);
+        color: #fff;
+        transition: bottom 0.3s ease-in-out;
+        z-index: 1000;
+        
+        clip-path: polygon(
+            15px 0%, 
+            calc(100% - 15px) 0%, 
+            100% 15px, 
+            100% 100%, 
+            0% 100%, 
+            0% 15px
+        );
+    }
+
+    .bottom-panel.active {
+        bottom: 0;
+    }
+
+    .panel-header {
+        font-size: 14px;
+        font-weight: bold;
+        color: #2ecc71;
+        margin-bottom: 5px;
+    }
+
+    .panel-body {
+        font-size: 11px;
+        color: #ccc;
+        line-height: 1.4;
+    }
+
+    .info-tag {
+        padding: 6px;
+        border-radius: 4px;
+        margin-top: 6px;
+        font-size: 10px;
+    }
+
+    .ife-tag {
+        background: rgba(59, 130, 246, 0.15);
+        border: 1px solid #3b82f6;
+        color: #93c5fd;
+    }
+
+    .exit-warning {
+        background: rgba(245, 158, 11, 0.15);
+        border: 1px solid #f59e0b;
+        color: #fbbf24;
+    }
+
+    .recline-warning {
+        background: rgba(239, 68, 68, 0.15);
+        border: 1px solid #ef4444;
+        color: #fca5a5;
+    }
+</style>
+</head>
+<body>
+
+<div class="fuselage">
+    <div class="cockpit">AIRBUS A321LR</div>
+    <div class="cabin-title">People's Cabin</div>
+    
+    <div class="cabin-interior">
+        <div class="facility lav">Forward Lavatory & Galley</div>
+        <div class="seat-rows-container" id="seat-map-rows"></div>
+        <div class="facility lav">Aft Lavatories & Galley</div>
+    </div>
+</div>
+
+<div class="bottom-panel" id="bottomPanel">
+    <div class="panel-header" id="panelSeatTitle">Seat Details</div>
+    <div class="panel-body" id="panelSeatBody"></div>
+</div>
+
+<script>
+    const exitRows = [12, 13, 26, 27];   // Overwing Exit Rows
+    const noReclineRows = [38];          // Last row restriction
+    let currentSelectedSeat = null;
+
+    const mapContainer = document.getElementById('seat-map-rows');
+
+    // Generate 38 rows for 228 total seats (38 rows * 6 seats)
+    for (let r = 1; r <= 38; r++) {
+        const rowDiv = createRow(r);
+        mapContainer.appendChild(rowDiv);
+    }
+
+    function createRow(rowNum) {
+        const rowDiv = document.createElement('div');
+        rowDiv.className = 'row';
+
+        if (exitRows.includes(rowNum)) {
+            const doorL = document.createElement('div');
+            doorL.className = 'exit-door-left';
+            const doorR = document.createElement('div');
+            doorR.className = 'exit-door-right';
+            rowDiv.appendChild(doorL);
+            rowDiv.appendChild(doorR);
+        }
+
+        // Left Side: A (Burgundy), B (Black), C (Burgundy)
+        const leftSide = document.createElement('div');
+        leftSide.className = 'side';
+        ['A', 'B', 'C'].forEach(col => {
+            leftSide.appendChild(createSeatWrapper(rowNum + col, col, rowNum));
+        });
+        rowDiv.appendChild(leftSide);
+
+        // Center Aisle Number
+        const aisle = document.createElement('div');
+        aisle.className = 'aisle-number';
+        aisle.innerText = rowNum;
+        rowDiv.appendChild(aisle);
+
+        // Right Side: D (Burgundy), E (Black), F (Burgundy)
+        const rightSide = document.createElement('div');
+        rightSide.className = 'side';
+        ['D', 'E', 'F'].forEach(col => {
+            rightSide.appendChild(createSeatWrapper(rowNum + col, col, rowNum));
+        });
+        rowDiv.appendChild(rightSide);
+
+        return rowDiv;
+    }
+
+    function createSeatWrapper(seatId, colLabel, rowNumber) {
+        const wrapper = document.createElement('div');
+        wrapper.className = 'seat-wrapper';
+
+        const seat = document.createElement('div');
+        
+        // Color mapping based on column label: A, C, D, F = burgundy; B, E = black
+        if (colLabel === 'A' || colLabel === 'C' || colLabel === 'D' || colLabel === 'F') {
+            seat.className = 'seat burgundy-seat';
+        } else {
+            seat.className = 'seat black-seat';
+        }
+
+        seat.innerText = colLabel;
+        seat.setAttribute('data-seat', seatId);
+        seat.onclick = () => toggleSeat(seat, seatId, rowNumber, colLabel);
+
+        wrapper.appendChild(seat);
+        return wrapper;
+    }
+
+    function toggleSeat(seatElement, seatId, rowNumber, colLabel) {
+        const panel = document.getElementById('bottomPanel');
+
+        if (currentSelectedSeat === seatId) {
+            seatElement.classList.remove('selected');
+            currentSelectedSeat = null;
+            panel.classList.remove('active');
+            return;
+        }
+
+        document.querySelectorAll('.seat').forEach(s => s.classList.remove('selected'));
+
+        seatElement.classList.add('selected');
+        currentSelectedSeat = seatId;
+
+        const isExitRow = exitRows.includes(rowNumber);
+        const isNoReclineRow = noReclineRows.includes(rowNumber);
+        
+        const panelTitle = document.getElementById('panelSeatTitle');
+        const panelBody = document.getElementById('panelSeatBody');
+
+        panelTitle.innerText = `Seat ${seatId} Selected`;
+
+        let colorDesc = (colLabel === 'A' || colLabel === 'C' || colLabel === 'D' || colLabel === 'F') 
+            ? "Burgundy Leather Body with Black Leather Headrest" 
+            : "Black Leather Body with Burgundy Leather Headrest";
+
+        let content = `
+            <strong>Airbus A321LR - People's Cabin</strong><br>
+            Pitch: 31" | Layout: 3-3 Configuration (228 Seats)<br>
+            <strong>Material:</strong> ${colorDesc}
+        `;
+
+        content += `
+            <div class="info-tag ife-tag">
+                <strong>Amenities & Comfort Features</strong><br>
+                Personal HD Touchscreen IFE, Extra Cushioned Seat Base, and Small Pillow included.
+            </div>
+        `;
+
+        if (isExitRow) {
+            content += `
+                <div class="info-tag exit-warning">
+                    <strong>Emergency Overwing Exit Row</strong><br>
+                    Extra legroom provided. Passengers must meet safety exit criteria.
+                </div>
+            `;
+        }
+
+        if (isNoReclineRow) {
+            content += `
+                <div class="info-tag recline-warning">
+                    <strong>Limited / No Recline</strong><br>
+                    Positioned directly in front of the rear galley/bulkdivider wall.
+                </div>
+            `;
+        }
+
+        panelBody.innerHTML = content;
+        panel.classList.add('active');
+    }
+</script>
+
+</body>
+</html>

@@ -1,0 +1,594 @@
+<!DOCTYPE html><meta name="robots" content="noindex, nofollow">
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A350-1000 Seat Map</title>
+<style>
+    body {
+        background-color: #050507;
+        color: #ffffff;
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        margin: 0;
+        padding: 20px 10px 120px 10px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        box-sizing: border-box;
+    }
+
+    /* Outer Fuselage Boundary */
+    .fuselage {
+        background-color: #e2e2e5;
+        width: 330px;
+        max-width: 100%;
+        border-top-left-radius: 180px 260px;
+        border-top-right-radius: 180px 260px;
+        border-bottom-left-radius: 50px 120px;
+        border-bottom-right-radius: 50px 120px;
+        padding: 40px 12px 40px 12px;
+        position: relative;
+        box-shadow: 0 0 35px rgba(0,0,0,0.9), inset 0 0 15px rgba(0,0,0,0.2);
+        color: #111;
+        border: 2px solid #444;
+        box-sizing: border-box;
+        overflow: hidden;
+    }
+
+    .exit-door-left, .exit-door-right {
+        position: absolute;
+        width: 4px;
+        height: 22px;
+        background-color: #f59e0b;
+        box-shadow: 0 0 6px #f59e0b;
+        border-radius: 2px;
+        z-index: 10;
+        top: 2px;
+    }
+    .exit-door-left { left: -6px; }
+    .exit-door-right { right: -6px; }
+
+    .cockpit {
+        text-align: center;
+        font-size: 8px;
+        color: #666;
+        margin-bottom: 6px;
+        text-transform: uppercase;
+        letter-spacing: 1.5px;
+        border-bottom: 1px dashed #aaa;
+        padding-bottom: 4px;
+        font-weight: bold;
+    }
+
+    .cabin-title {
+        text-align: center;
+        font-size: 8px;
+        font-weight: bold;
+        color: #333;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        margin-bottom: 8px;
+        white-space: nowrap;
+    }
+
+    .cabin-interior {
+        position: relative;
+        background-color: #cccccc;
+        padding: 8px 3px;
+        border-radius: 10px;
+        box-shadow: inset 0 0 8px rgba(0,0,0,0.15);
+        border: 1px solid #999;
+        box-sizing: border-box;
+        width: 100%;
+    }
+
+    .seat-rows-container {
+        position: relative;
+        z-index: 2;
+        width: 100%;
+    }
+
+    .row {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 6px;
+        position: relative;
+        width: 100%;
+    }
+
+    .aisle-number {
+        width: 12px;
+        height: 20px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 7px;
+        font-weight: bold;
+        color: #222;
+        background: transparent;
+        flex-shrink: 0;
+    }
+
+    .side {
+        display: flex;
+        gap: 1px;
+        justify-content: center;
+    }
+
+    /* Seat Container with Visual Side Armrests */
+    .seat-wrapper {
+        position: relative;
+        padding: 0;
+        display: flex;
+        align-items: center;
+    }
+
+    /* Physical Armrest Elements */
+    .armrest-left, .armrest-right {
+        width: 1.5px;
+        height: 70%;
+        background-color: #222225;
+        border-radius: 1px;
+        z-index: 3;
+    }
+
+    /* Core Seat Styling */
+    .seat {
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 5.5px;
+        font-weight: bold;
+        transition: transform 0.12s ease, box-shadow 0.12s ease;
+        box-shadow: 0 1px 2px rgba(0,0,0,0.3);
+        position: relative;
+        border-radius: 2px;
+        box-sizing: border-box;
+        margin: 0 0.5px;
+    }
+
+    /* DIAGONAL/HERRINGBONE ROTATIONS */
+    .seat.diag-left {
+        transform: rotate(-18deg);
+    }
+    .seat.diag-right {
+        transform: rotate(18deg);
+    }
+
+    /* 1. First Soviet Cabin (1-2-1, 8 seats -> 2 rows) */
+    .seat.first-soviet-seat {
+        width: 28px;
+        height: 34px;
+        background-color: #03170d;
+        color: #a7f3d0;
+        border-bottom: 5px solid #000000;
+        border-radius: 4px;
+        margin-bottom: 2px;
+    }
+
+    /* 2. Comfort Cabin (2-3-2 Staggered Suite, 42 seats -> 6 rows) */
+    .seat.comfort-seat {
+        width: 22px;
+        height: 32px;
+        background-color: #520d1c;
+        color: #f5f5dc;
+        border-bottom: 4px solid #28040b;
+        border-radius: 3px;
+        margin-bottom: 2px;
+    }
+
+    /* 3. Soviet Cabin (2-3-2, 21 seats -> 3 rows) */
+    .seat.soviet-seat {
+        width: 18px;
+        height: 24px;
+        background-color: #060c18;
+        color: #93c5fd;
+        border-bottom: 3px solid #000000;
+    }
+
+    /* 4. People's Cabin (3-4-3, 260 seats -> 26 rows) - Window/Aisle */
+    .seat.peoples-outer-seat {
+        width: 13.5px;
+        height: 18px;
+        background-color: #581c25;
+        color: #ffffff;
+        border-bottom: 3px solid #000000;
+    }
+
+    /* 4. People's Cabin - Middle */
+    .seat.peoples-middle-seat {
+        width: 13.5px;
+        height: 18px;
+        background-color: #121214;
+        color: #fca5a5;
+        border-bottom: 3px solid #581c25;
+    }
+
+    /* IFE Screen Indicator */
+    .seat::before {
+        content: '';
+        position: absolute;
+        top: 1px;
+        width: 5px;
+        height: 1.5px;
+        background-color: #3b82f6;
+        border-radius: 1px;
+    }
+
+    .seat:hover {
+        transform: scale(1.15) !important;
+        z-index: 10;
+    }
+
+    .seat.selected {
+        background-color: #1b4d3e !important;
+        border-bottom-color: #2ecc71 !important;
+        color: #fff !important;
+        box-shadow: 0 0 6px #2ecc71;
+    }
+
+    .facility {
+        background-color: #e2e8f0;
+        color: #334155;
+        font-size: 7.5px;
+        text-align: center;
+        padding: 3px;
+        border-radius: 3px;
+        margin: 5px 0;
+        font-weight: bold;
+        letter-spacing: 0.5px;
+        border: 1px solid #cbd5e1;
+        position: relative;
+        z-index: 2;
+    }
+
+    .facility.divider {
+        background-color: #475569;
+        color: #f8fafc;
+        border-color: #334155;
+        font-size: 6.5px;
+        padding: 2px;
+        margin: 6px 0;
+    }
+
+    .facility.lav {
+        background-color: #dbeafe;
+        color: #1e3a8a;
+        border-color: #93c5fd;
+    }
+
+    .bottom-panel {
+        position: fixed;
+        bottom: -320px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 92%;
+        max-width: 380px;
+        background: #111115;
+        border: 1px solid #2a2a32;
+        padding: 12px 15px;
+        box-shadow: 0 -5px 20px rgba(0,0,0,0.85);
+        color: #fff;
+        transition: bottom 0.25s ease-in-out;
+        z-index: 1000;
+        border-radius: 8px;
+        box-sizing: border-box;
+    }
+
+    .bottom-panel.active {
+        bottom: 10px;
+    }
+
+    .panel-header {
+        font-size: 13px;
+        font-weight: bold;
+        color: #2ecc71;
+        margin-bottom: 4px;
+    }
+
+    .panel-body {
+        font-size: 10.5px;
+        color: #ccc;
+        line-height: 1.35;
+    }
+
+    .info-tag {
+        padding: 5px 7px;
+        border-radius: 4px;
+        margin-top: 5px;
+        font-size: 9.5px;
+    }
+
+    .ife-tag {
+        background: rgba(59, 130, 246, 0.15);
+        border: 1px solid #3b82f6;
+        color: #93c5fd;
+    }
+
+    .amenity-tag {
+        background: rgba(16, 185, 129, 0.15);
+        border: 1px solid #10b981;
+        color: #6ee7b7;
+    }
+
+    .material-tag {
+        background: rgba(168, 85, 247, 0.15);
+        border: 1px solid #a855f7;
+        color: #d8b4fe;
+    }
+
+    .exit-warning {
+        background: rgba(245, 158, 11, 0.15);
+        border: 1px solid #f59e0b;
+        color: #fbbf24;
+    }
+
+    .recline-warning {
+        background: rgba(239, 68, 68, 0.15);
+        border: 1px solid #ef4444;
+        color: #fca5a5;
+    }
+</style>
+</head>
+<body>
+
+<div class="fuselage">
+    <div class="cockpit">A350-1000</div>
+    <div class="cabin-title">331-SEAT LAYOUT</div>
+    
+    <div class="cabin-interior">
+        <div class="facility lav">Forward Galley & Lavatory</div>
+        
+        <div class="seat-rows-container" id="seat-map-rows"></div>
+
+        <div class="facility lav">Aft Galleys & Lavatories</div>
+    </div>
+</div>
+
+<div class="bottom-panel" id="bottomPanel">
+    <div class="panel-header" id="panelSeatTitle">Seat Details</div>
+    <div class="panel-body" id="panelSeatBody"></div>
+</div>
+
+<script>
+    const exitRows = [12, 13, 27, 28];
+    const noReclineRows = [8, 11, 37];
+    let currentSelectedSeat = null;
+
+    const mapContainer = document.getElementById('seat-map-rows');
+
+    // Customized Lettering Layout:
+    // Rows 1-2: A - B C - D
+    // Rows 3-8: A B - C D E - F G
+    // Rows 9-11: A B - C D E - F G
+    // Rows 12-37: A B C - D E F G - H J K
+
+    // 1. First Soviet Cabin: 8 seats (1-2-1 layout, 2 rows: 1-2, A-B-C-D)
+    for (let r = 1; r <= 2; r++) {
+        mapContainer.appendChild(createRow(r, ['A'], ['B', 'C'], ['D'], 'first-soviet'));
+    }
+
+    mapContainer.appendChild(createDivider("First Soviet / Comfort Cabin Divider"));
+
+    // 2. Comfort Cabin: 42 seats (2-3-2 layout, 6 rows: 3-8, A-B-C-D-E-F-G)
+    for (let r = 3; r <= 8; r++) {
+        mapContainer.appendChild(createRow(r, ['A', 'B'], ['C', 'D', 'E'], ['F', 'G'], 'comfort'));
+    }
+
+    mapContainer.appendChild(createDivider("Comfort / Soviet Cabin Divider"));
+
+    // 3. Soviet Cabin: 21 seats (2-3-2 layout, 3 rows: 9-11, A-B-C-D-E-F-G)
+    for (let r = 9; r <= 11; r++) {
+        mapContainer.appendChild(createRow(r, ['A', 'B'], ['C', 'D', 'E'], ['F', 'G'], 'soviet'));
+    }
+
+    mapContainer.appendChild(createDivider("Soviet / People's Cabin Divider"));
+
+    // 4. People's Cabin: 260 seats (3-4-3 layout, 26 rows: 12-37)
+    for (let r = 12; r <= 37; r++) {
+        mapContainer.appendChild(createRow(r, ['A', 'B', 'C'], ['D', 'E', 'F', 'G'], ['H', 'J', 'K'], 'peoples'));
+    }
+
+    function createDivider(text) {
+        const div = document.createElement('div');
+        div.className = 'facility divider';
+        div.innerText = text;
+        return div;
+    }
+
+    function createRow(rowNum, leftCols, midCols, rightCols, cabinType) {
+        const rowDiv = document.createElement('div');
+        rowDiv.className = `row ${cabinType}-row`;
+
+        if (exitRows.includes(rowNum)) {
+            const doorL = document.createElement('div');
+            doorL.className = 'exit-door-left';
+            const doorR = document.createElement('div');
+            doorR.className = 'exit-door-right';
+            rowDiv.appendChild(doorL);
+            rowDiv.appendChild(doorR);
+        }
+
+        const leftSide = document.createElement('div');
+        leftSide.className = 'side';
+        leftCols.forEach(col => leftSide.appendChild(createSeatWrapper(rowNum + col, col, rowNum, cabinType, 'outer', 'left')));
+        rowDiv.appendChild(leftSide);
+
+        const aisle1 = document.createElement('div');
+        aisle1.className = 'aisle-number';
+        aisle1.innerText = rowNum;
+        rowDiv.appendChild(aisle1);
+
+        const midSide = document.createElement('div');
+        midSide.className = 'side';
+        midCols.forEach((col, idx) => {
+            let sectionType = (cabinType === 'peoples') ? 'middle' : 'outer';
+            let sideOrientation = (idx < midCols.length / 2) ? 'left' : 'right';
+            midSide.appendChild(createSeatWrapper(rowNum + col, col, rowNum, cabinType, sectionType, sideOrientation));
+        });
+        rowDiv.appendChild(midSide);
+
+        if (rightCols.length > 0) {
+            const aisle2 = document.createElement('div');
+            aisle2.className = 'aisle-number';
+            aisle2.innerText = '';
+            rowDiv.appendChild(aisle2);
+
+            const rightSide = document.createElement('div');
+            rightSide.className = 'side';
+            rightCols.forEach(col => rightSide.appendChild(createSeatWrapper(rowNum + col, col, rowNum, cabinType, 'outer', 'right')));
+            rowDiv.appendChild(rightSide);
+        }
+
+        return rowDiv;
+    }
+
+    function createSeatWrapper(seatId, colLabel, rowNumber, cabinType, sectionType, sideOrientation) {
+        const wrapper = document.createElement('div');
+        wrapper.className = 'seat-wrapper';
+
+        const armL = document.createElement('div');
+        armL.className = 'armrest-left';
+        wrapper.appendChild(armL);
+
+        const seat = document.createElement('div');
+        
+        if (cabinType === 'first-soviet') {
+            seat.className = `seat first-soviet-seat ${sideOrientation === 'left' ? 'diag-left' : 'diag-right'}`;
+        } else if (cabinType === 'comfort') {
+            seat.className = `seat comfort-seat ${sideOrientation === 'left' ? 'diag-left' : 'diag-right'}`;
+        } else if (cabinType === 'soviet') {
+            seat.className = 'seat soviet-seat';
+        } else {
+            if (sectionType === 'middle') {
+                seat.className = 'seat peoples-middle-seat';
+            } else {
+                seat.className = 'seat peoples-outer-seat';
+            }
+        }
+
+        seat.innerText = colLabel;
+        seat.setAttribute('data-seat', seatId);
+        seat.onclick = () => toggleSeat(seat, seatId, rowNumber, cabinType, sectionType);
+
+        wrapper.appendChild(seat);
+
+        const armR = document.createElement('div');
+        armR.className = 'armrest-right';
+        wrapper.appendChild(armR);
+
+        return wrapper;
+    }
+
+    function toggleSeat(seatElement, seatId, rowNumber, cabinType, sectionType) {
+        const panel = document.getElementById('bottomPanel');
+
+        if (currentSelectedSeat === seatId) {
+            seatElement.classList.remove('selected');
+            currentSelectedSeat = null;
+            panel.classList.remove('active');
+            return;
+        }
+
+        document.querySelectorAll('.seat').forEach(s => s.classList.remove('selected'));
+        seatElement.classList.add('selected');
+        currentSelectedSeat = seatId;
+
+        const isExitRow = exitRows.includes(rowNumber);
+        const isNoReclineRow = noReclineRows.includes(rowNumber);
+
+        const panelTitle = document.getElementById('panelSeatTitle');
+        const panelBody = document.getElementById('panelSeatBody');
+
+        panelTitle.innerText = `Seat ${seatId} Selected`;
+
+        let content = '';
+        let materialDesc = '';
+        let armrestInfo = '';
+        let pillowInfo = '';
+
+        if (cabinType === 'first-soviet') {
+            content = `
+                <strong>First Soviet Cabin (1-2-1 Diagonal Suite)</strong><br>
+                Layout: 1-2-1 (A - B C - D) | Pitch/Bed: 76" | Bed Length: 76" | Width: 38"
+            `;
+            materialDesc = `Ultra-wide green aniline leather suite angled diagonally toward windows/aisle for enhanced privacy.`;
+            armrestInfo = `Dual fixed privacy armrests with integrated console and direct aisle access.`;
+            pillowInfo = `Luxury sleeping kit including down pillow and mattress pad.`;
+        } else if (cabinType === 'comfort') {
+            content = `
+                <strong>Comfort Cabin (2-3-2 Diagonal Suite)</strong><br>
+                Layout: 2-3-2 (A B - C D E - F G) | Pitch: 91" | Bed Length: 72" | Width: 30"
+            `;
+            materialDesc = `Angled burgundy wool-upholstered suite shell optimized for personal space and comfort.`;
+            armrestInfo = `Dual private console armrests with side-pocket storage.`;
+            pillowInfo = `Memory foam pillow and full duvet.`;
+        } else if (cabinType === 'soviet') {
+            content = `
+                <strong>Soviet Cabin (2-3-2 Standard Layout)</strong><br>
+                Layout: 2-3-2 (A B - C D E - F G) | Pitch: 42" | Width: 19.5"
+            `;
+            materialDesc = `Deep blue heavyweight wool fabric with synthetic leather trim.`;
+            armrestInfo = `Wide multi-use armrests with dedicated glass holders.`;
+            pillowInfo = `Standard airline pillow and fleece blanket.`;
+        } else {
+            if (sectionType === 'middle') {
+                content = `
+                    <strong>People's Cabin - Middle Seats (3-4-3 Layout)</strong><br>
+                    Layout: 3-4-3 (A B C - D E F G - H J K) | Pitch: 31" | Width: 16.5"
+                `;
+                materialDesc = `Black synthetic fabric with burgundy headrest back.`;
+            } else {
+                content = `
+                    <strong>People's Cabin - Outer Seats (3-4-3 Layout)</strong><br>
+                    Layout: 3-4-3 (A B C - D E F G - H J K) | Pitch: 31" | Width: 16.5"
+                `;
+                materialDesc = `Burgundy synthetic fabric with black headrest back.`;
+            }
+            armrestInfo = `Shared standard armrests.`;
+            pillowInfo = `Compact travel pillow.`;
+        }
+
+        content += `
+            <div class="info-tag material-tag">
+                <strong>Seat Material Composition & Orientation</strong><br>
+                ${materialDesc}
+            </div>
+            <div class="info-tag amenity-tag">
+                <strong>Armrests & Pillows</strong><br>
+                <em>Armrests:</em> ${armrestInfo}<br>
+                <em>Pillows & Bedding:</em> ${pillowInfo}
+            </div>
+            <div class="info-tag ife-tag">
+                <strong>Amenities</strong><br>
+                Personal Entertainment Screen & USB Power Outlets.
+            </div>
+        `;
+
+        if (isExitRow) {
+            content += `
+                <div class="info-tag exit-warning">
+                    <strong>Emergency Exit Row</strong><br>
+                    Additional legroom provided. Passengers must assist in emergency.
+                </div>
+            `;
+        }
+
+        if (isNoReclineRow) {
+            content += `
+                <div class="info-tag recline-warning">
+                    <strong>Limited Recline</strong><br>
+                    Located immediately in front of a bulkhead or partition wall.
+                </div>
+            `;
+        }
+
+        panelBody.innerHTML = content;
+        panel.classList.add('active');
+    }
+</script>
+
+</body>
+</html>
