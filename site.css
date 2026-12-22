@@ -1,6 +1,6 @@
-:root{--ink:#161B2B;--mute:#565E70;--red:#B0121F;--deep:#4A0710;--tint:#F4F5F7;--line:#DDE1E7;--brass:#D7AA4C}
+:root{--ink:#2A1A1A;--mute:#565E70;--red:#5B0E16;--deep:#4A0A12;--tint:#F4F5F7;--line:#DDE1E7;--brass:#D7AA4C}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#fff;color:var(--ink);font:400 16px/1.6 Lora,Georgia,serif}
-a{color:var(--red)}h1,h2,h3{line-height:1.15;margin:0 0 12px;font-weight:500}h1{font-size:clamp(32px,4.6vw,56px)}h2{font-size:clamp(24px,2.8vw,32px)}h3{font-size:19px}h4{margin:14px 0 8px}p{margin:0 0 14px}
+a{color:var(--red)}h1,h2,h3{line-height:1.15;margin:0 0 12px;font-weight:400}h1{font-size:clamp(32px,4.6vw,56px)}h2{font-size:clamp(24px,2.8vw,32px)}h3{font-size:19px}h4{margin:14px 0 8px}p{margin:0 0 14px}
 .wrapc,.bar .in{max-width:1160px;margin:0 auto;padding:0 24px}
 .skip{position:absolute;left:-9999px}.skip:focus{left:8px;top:8px;z-index:9;background:#fff;padding:8px}
 .bar{background:#fff;border-bottom:3px solid var(--red);position:sticky;top:0;z-index:5}.bar .in{display:flex;align-items:center;justify-content:space-between;height:68px}
@@ -14,7 +14,7 @@ a{color:var(--red)}h1,h2,h3{line-height:1.15;margin:0 0 12px;font-weight:500}h1{
 .subtabs{border-bottom:1px solid var(--line);background:#fff}.subtabs .wrapc{display:flex;gap:24px;overflow-x:auto}.subtabs a{padding:13px 0;white-space:nowrap;text-decoration:none;color:var(--mute);border-bottom:3px solid transparent}.subtabs a[aria-current]{color:var(--ink);border-color:var(--red);font-weight:600}
 .homehero{background:var(--deep) center/cover;color:#fff;min-height:500px;display:flex;align-items:center;clip-path:polygon(0 0,100% 0,100% calc(100% - 48px),0 100%)}.homehero .wrapc{width:100%}.homehero p{font-size:20px}
 .lift{margin-top:-96px;position:relative;z-index:2}
-.search{display:grid;grid-template-columns:1.3fr 1.3fr 1fr 1fr auto;gap:12px;align-items:end;background:#fff;border-radius:10px;border-top:5px solid var(--red);box-shadow:0 14px 40px rgba(22,27,43,.18);padding:20px;margin-bottom:8px}
+.search{display:grid;grid-template-columns:1.3fr 1.3fr 1fr 1fr auto;gap:12px;align-items:end;background:#fff;border-radius:10px;border-top:5px solid var(--red);box-shadow:0 14px 40px rgba(42,26,26,.18);padding:20px;margin-bottom:8px}
 .band+.wrapc>.search,.subtabs+.wrapc>.search{margin-top:32px}
 .search label{display:block;font-size:13px;color:var(--mute);margin-bottom:4px}.search select,.search input{width:100%;height:46px;font:inherit;border:1px solid #C3C9D3;border-radius:6px;padding:0 10px;background:#fff;color:var(--ink)}
 .search button,.btn{font:600 15px Lora,Georgia,serif;border-radius:6px;border:1px solid var(--red);cursor:pointer}.search button{height:46px;padding:0 24px;background:var(--red);color:#fff}
@@ -26,7 +26,7 @@ section{padding:52px 0}section .wrapc>:first-child{margin-top:0}section.B{backgr
 @media(max-width:900px){.dest{grid-template-columns:1fr 1fr}}@media(max-width:480px){.dest{grid-template-columns:1fr}}
 .cabins{list-style:none;padding:0;margin:20px 0 0;display:grid;grid-template-columns:repeat(4,1fr);gap:24px}.cabins li{border-top:4px solid var(--brass);padding-top:14px}.cabins li:nth-child(1){border-color:#8a93a6}.cabins li:nth-child(3){border-color:#d2404c}.cabins li:nth-child(4){border-color:#fff}.cabins p{font-size:14px;opacity:.85}
 @media(max-width:900px){.cabins{grid-template-columns:1fr 1fr}}@media(max-width:480px){.cabins{grid-template-columns:1fr}}
-.split{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}.fan{display:flex;justify-content:center}.fan img{width:42%;border-radius:12px;box-shadow:0 10px 24px rgba(22,27,43,.25)}.fan img+img{margin-left:-14%}.fan img:nth-child(1){transform:rotate(-8deg)}.fan img:nth-child(3){transform:rotate(8deg)}
+.split{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}.fan{display:flex;justify-content:center}.fan img{width:42%;border-radius:12px;box-shadow:0 10px 24px rgba(42,26,26,.25)}.fan img+img{margin-left:-14%}.fan img:nth-child(1){transform:rotate(-8deg)}.fan img:nth-child(3){transform:rotate(8deg)}
 @media(max-width:760px){.split{grid-template-columns:1fr}}
 .grid{max-width:1160px;margin:0 auto;padding:0 24px;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:28px}.g{min-width:0;grid-row:1}
 section:has(>.grid>.g>iframe.emb){padding:0}section:has(>.grid>.g>iframe.emb) .grid{max-width:none;padding:0}

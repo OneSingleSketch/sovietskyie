@@ -3,7 +3,7 @@
 <title>Fleet · Советские</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap');
-:root{--bg:#FFFFFF;--paper:#F4F5F7;--ink:#161B2B;--muted:#565E70;--red:#8E0F1C;--red2:#B0121F;--rule:#D5D9E0;--gold:#9C7A3C}
+:root{--bg:#FFFFFF;--paper:#F4F5F7;--ink:#2A1A17;--muted:#565E70;--red:#5B0E16;--red2:#7A1C24;--rule:#D5D9E0;--gold:#9C7A3C}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.65 Lora,Georgia,'Times New Roman',serif}
@@ -198,8 +198,8 @@ var nav=$('#typenav');FLEET.forEach(function(T,i){var li=el('li');var b=el('butt
 var FORCE='A321';var start=0;if(typeof FORCE!=='undefined'){FLEET.forEach(function(T,i){if(T.code===FORCE)start=i})}else try{var h=(location.hash||'').slice(1);FLEET.forEach(function(T,i){if(T.code===h)start=i})}catch(e){}
 renderType(start);
 </script>
-<style id="theme">html,body{background:#fff!important}body,button,input,select,textarea,table{font-family:Lora,Georgia,serif!important}
-h1,h2,h3{font-weight:500!important}
+<style id="theme">html,body{background:#fff!important}body,body *:not(.leaflet-container *){font-family:Lora,Georgia,serif!important}.combo,.combo *{font-family:Lora,Georgia,serif}
+h1,h2,h3{font-weight:400!important}
 .crumbs,nav[aria-label=Breadcrumb],.eyebrow,.eye,.brand{display:none!important}[data-reveal],.reveal{opacity:1!important;transform:none!important}
 .masthead{border-bottom:0!important;padding-top:28px!important;margin-bottom:18px!important}.fn,td{font-variant-numeric:tabular-nums}
 button,.btn,.tab{border-radius:6px!important}input,select{border-radius:6px!important}</style></body></html>

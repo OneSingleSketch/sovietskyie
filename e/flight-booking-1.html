@@ -6,7 +6,7 @@
 <title>Советские · Book flights</title>
 <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
 <style>
-:root{--bur:#8E0F1C;--bur2:#B0121F;--bur3:#C4202D;--cream:#FFFFFF;--cream2:#E8EAEF;--paper:#F4F5F7;--ink:#161B2B;--mute:#565E70;--line:rgba(91,14,22,.14);--gold:#B08A4A;--ok:#2F6B3F}
+:root{--bur:#5B0E16;--bur2:#7A1A24;--bur3:#9B2C36;--cream:#FFFFFF;--cream2:#E8EAEF;--paper:#F4F5F7;--ink:#2A1A1A;--mute:#565E70;--line:rgba(91,14,22,.14);--gold:#B08A4A;--ok:#2F6B3F}
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{background:var(--cream);font-family:'Lora',Georgia,serif;color:var(--ink);font-size:15px}
 button,input,select{font:inherit;color:inherit}
@@ -576,7 +576,7 @@ function finalize(){
   hotel:S.extras.hotelOn?hotelsFor(S.to).find(h=>h.id===S.extras.hotel).n:null,car:S.extras.carOn?CARS.find(c=>c.id===S.extras.car).n:null,nights:nights(),dest:S.to};
  try{const all=JSON.parse(localStorage.getItem('sov_bookings')||'{}');all[ref]=BK;localStorage.setItem('sov_bookings',JSON.stringify(all))}catch(e){}
 }
-function barcode(s){let x=0,bars='';const w=200;let i=0;while(x<w){const v=h32(s+i++);const bw=1+v%3,gap=1+(v>>3)%2;bars+=`<rect x="${x}" y="0" width="${bw}" height="46"/>`;x+=bw+gap}return `<svg class="bar" viewBox="0 0 ${w} 46" preserveAspectRatio="none" fill="#161B2B">${bars}</svg>`}
+function barcode(s){let x=0,bars='';const w=200;let i=0;while(x<w){const v=h32(s+i++);const bw=1+v%3,gap=1+(v>>3)%2;bars+=`<rect x="${x}" y="0" width="${bw}" height="46"/>`;x+=bw+gap}return `<svg class="bar" viewBox="0 0 ${w} 46" preserveAspectRatio="none" fill="#2A1A1A">${bars}</svg>`}
 function passesHtml(bk){
  return bk.segs.map(sg=>bk.pax.map((p,i)=>{if(p.t==='INF')return '';
   const a=localParts(sg.dep,sg.o),b=localParts(sg.arr,sg.d);const board=localParts(sg.dep-40*6e4,sg.o);
@@ -628,9 +628,31 @@ document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>setTab(b.dataset.t));
 try{const q=new URLSearchParams(location.search);const f=q.get('from'),t=q.get('to');if(f&&A[f.toUpperCase()])S.from=f.toUpperCase();if(t&&A[t.toUpperCase()])S.to=t.toUpperCase();if(/^\d{4}-\d\d-\d\d$/.test(q.get('d')||''))S.dep=q.get('d');if(/^\d{4}-\d\d-\d\d$/.test(q.get('r')||''))S.ret=q.get('r')}catch(e){}
 go(0);
 </script>
-<style id="theme">html,body{background:#fff!important}body,button,input,select,textarea,table{font-family:Lora,Georgia,serif!important}
-h1,h2,h3{font-weight:500!important}
+<style id="theme">html,body{background:#fff!important}body,body *:not(.leaflet-container *){font-family:Lora,Georgia,serif!important}.combo,.combo *{font-family:Lora,Georgia,serif}
+h1,h2,h3{font-weight:400!important}
 .crumbs,nav[aria-label=Breadcrumb],.eyebrow,.eye,.brand{display:none!important}[data-reveal],.reveal{opacity:1!important;transform:none!important}
 .masthead{border-bottom:0!important;padding-top:28px!important;margin-bottom:18px!important}.fn,td{font-variant-numeric:tabular-nums}
-button,.btn,.tab{border-radius:6px!important}input,select{border-radius:6px!important}</style></body>
+button,.btn,.tab{border-radius:6px!important}input,select{border-radius:6px!important}</style><style>.combo{position:absolute;z-index:999;background:#fff;border:1px solid #C3C9D3;border-radius:6px;box-shadow:0 10px 28px rgba(42,26,26,.22);max-height:264px;overflow:auto;margin:2px 0 0;padding:4px 0;list-style:none}
+.combo li{padding:8px 12px;cursor:pointer;font-size:15px;line-height:1.35;color:#2A1A1A}.combo li[aria-selected=true],.combo li:hover{background:#5B0E16;color:#fff}</style>
+<script>(function(){var box,inp,items=[],at=-1;
+function shut(){if(box){box.remove();box=null}if(inp)inp.setAttribute('aria-expanded','false');at=-1}
+function open(el,all){if(el.getAttribute('list')){el.dataset.list=el.getAttribute('list');el.removeAttribute('list')}
+var src=document.getElementById(el.dataset.list);if(!src)return;shut();inp=el;var q=all?'':el.value.trim().toLowerCase();
+items=[].slice.call(src.querySelectorAll('option')).map(function(o){return {v:o.value,t:o.textContent.trim()||o.value}}).filter(function(o){return !q||(o.t+' '+o.v).toLowerCase().indexOf(q)>=0});
+if(!items.length)return;box=document.createElement('ul');box.className='combo';box.setAttribute('role','listbox');
+items.forEach(function(o){var li=document.createElement('li');li.setAttribute('role','option');li.textContent=o.t;li.onmousedown=function(e){e.preventDefault();pick(o)};box.appendChild(li)});
+var r=el.getBoundingClientRect();box.style.top=(r.bottom+scrollY)+'px';box.style.left=(r.left+scrollX)+'px';box.style.width=Math.max(r.width,Math.min(260,innerWidth-16))+'px';
+document.body.appendChild(box);var over=box.getBoundingClientRect().right-document.documentElement.clientWidth+8;if(over>0)box.style.left=(r.left+scrollX-over)+'px';el.setAttribute('aria-expanded','true')}
+function pick(o){var el=inp;el.value=o.v;shut();el.dispatchEvent(new Event('input',{bubbles:true}));el.dispatchEvent(new Event('change',{bubbles:true}));shut()}
+function isBox(el){return el&&el.matches&&el.matches('input[list],input[data-list]')}
+var picking=false;
+document.addEventListener('focusin',function(e){if(isBox(e.target)){open(e.target,true);e.target.select()}else shut()});
+document.addEventListener('click',function(e){if(isBox(e.target)){if(!box)open(e.target,true)}else shut()});
+document.addEventListener('focusout',function(e){if(e.target===inp)setTimeout(function(){if(document.activeElement!==inp)shut()},100)});
+document.addEventListener('input',function(e){if(e.isTrusted&&isBox(e.target))open(e.target,false)});
+document.addEventListener('keydown',function(e){if(!isBox(e.target))return;if(e.key==='ArrowDown'&&!box){open(e.target,true);e.preventDefault();return}if(!box)return;
+var n=box.children.length;if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();at=(at+(e.key==='ArrowDown'?1:-1)+n)%n;[].forEach.call(box.children,function(li,i){li.setAttribute('aria-selected',i===at)});box.children[at].scrollIntoView({block:'nearest'})}
+else if(e.key==='Enter'&&at>=0){e.preventDefault();pick(items[at])}else if(e.key==='Escape'||e.key==='Tab')shut()});
+document.querySelectorAll('input[list]').forEach(function(el){el.dataset.list=el.getAttribute('list');el.removeAttribute('list')});
+new MutationObserver(function(){document.querySelectorAll('input[list]').forEach(function(el){el.dataset.list=el.getAttribute('list');el.removeAttribute('list');el.setAttribute('autocomplete','off')});if(inp&&!inp.isConnected)shut()}).observe(document.body,{childList:true,subtree:true})})();</script></body>
 </html>

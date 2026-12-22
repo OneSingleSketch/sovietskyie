@@ -3,7 +3,7 @@
 <title>Hotels · Советские</title>
 <style>
 @import url('https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap');
-:root{--bg:#FFFFFF;--paper:#F4F5F7;--ink:#161B2B;--muted:#565E70;--red:#8E0F1C;--red2:#B0121F;--rule:#D5D9E0;--gold:#9C7A3C}
+:root{--bg:#FFFFFF;--paper:#F4F5F7;--ink:#2A1A17;--muted:#565E70;--red:#5B0E16;--red2:#7A1C24;--rule:#D5D9E0;--gold:#9C7A3C}
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.65 Lora,Georgia,'Times New Roman',serif}
@@ -112,7 +112,7 @@ legend{font-size:18px;margin-bottom:10px}
 <section id="s3" hidden aria-labelledby="h3x"><h2 id="h3x">Check and confirm</h2>
 <div class="summary"><dl id="sum"></dl></div>
 <div class="form" style="max-width:640px;margin-top:20px"><div class="wide"><label for="name">Lead guest (as on passport)</label><input id="name" autocomplete="name"></div><div class="wide"><label for="mail">Email</label><input id="mail" type="email" autocomplete="email"></div></div>
-<p style="margin-top:18px"><label style="display:flex;gap:10px;align-items:flex-start;font-size:15px"><input type="checkbox" id="agree" style="margin-top:6px;accent-color:#8E0F1C"> I have read the hotel rules below and agree to follow them.</label></p>
+<p style="margin-top:18px"><label style="display:flex;gap:10px;align-items:flex-start;font-size:15px"><input type="checkbox" id="agree" style="margin-top:6px;accent-color:#5B0E16"> I have read the hotel rules below and agree to follow them.</label></p>
 <p><button class="btn solid" id="confirm" type="button">Confirm booking</button> &nbsp; <button class="btn" id="back2" type="button">&larr; Back</button></p><p class="err" id="e3" role="alert"></p></section>
 
 <section id="s4" hidden aria-labelledby="h4x"><h2 id="h4x">Booking confirmed</h2><p class="eyebrow">Reference <span id="ref"></span></p><p id="done"></p>
@@ -184,8 +184,8 @@ $('#confirm').onclick=function(){if(!$('#agree').checked){$('#e3').textContent='
  $('#done').textContent=$('#name').value.trim()+', your room at '+sel.n+' in '+city(sel.city)+' is reserved. Show reference '+ref+' and your passport at check-in.';step(4)};
 $('#again').onclick=function(){step(1)};$('#print').onclick=function(){window.print()};
 </script>
-<style id="theme">html,body{background:#fff!important}body,button,input,select,textarea,table{font-family:Lora,Georgia,serif!important}
-h1,h2,h3{font-weight:500!important}
+<style id="theme">html,body{background:#fff!important}body,body *:not(.leaflet-container *){font-family:Lora,Georgia,serif!important}.combo,.combo *{font-family:Lora,Georgia,serif}
+h1,h2,h3{font-weight:400!important}
 .crumbs,nav[aria-label=Breadcrumb],.eyebrow,.eye,.brand{display:none!important}[data-reveal],.reveal{opacity:1!important;transform:none!important}
 .masthead{border-bottom:0!important;padding-top:28px!important;margin-bottom:18px!important}.fn,td{font-variant-numeric:tabular-nums}
 button,.btn,.tab{border-radius:6px!important}input,select{border-radius:6px!important}</style></body></html>
